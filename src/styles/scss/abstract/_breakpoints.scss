@@ -1,0 +1,42 @@
+@use 'sass:map';
+
+/**
+ * Desktop-first breakpoints. 'widescreen' is only used with respond-above,
+ * for the layout from 1440px on.
+ */
+$breakpoints: (
+  'mobile': 480px,
+  'tablet': 768px,
+  'desktop': 1024px,
+  'widescreen': 1440px,
+);
+
+/**
+ * Returns the width of a breakpoint and stops the build on unknown names,
+ * so a typo never ends up as a silently missing media query.
+ */
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint: #{$name}';
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+/**
+ * Applies the given styles up to the width of a breakpoint.
+ */
+@mixin respond($name) {
+  @media screen and (max-width: breakpoint($name)) {
+    @content;
+  }
+}
+
+/**
+ * Applies the given styles above the width of a breakpoint.
+ */
+@mixin respond-above($name) {
+  @media screen and (min-width: #{breakpoint($name) + 1px}) {
+    @content;
+  }
+}

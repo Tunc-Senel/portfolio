@@ -1,0 +1,40 @@
+body {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  font-family: var(--font-base);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+}
+
+/**
+ * The name in the hero and all section titles use the display font.
+ * Each component sets the size, because the hero name and the section
+ * titles differ.
+ */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+}
+
+h2 {
+  color: var(--color-accent);
+  font-size: var(--font-size-section-title);
+}
+
+h3 {
+  font-family: var(--font-base);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-regular);
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}

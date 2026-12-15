@@ -1,0 +1,37 @@
+/**
+ * Pointer cursor for every clickable button. :where() keeps the specificity
+ * at zero, so a component can still set another cursor.
+ */
+:where(button:not(:disabled)) {
+  cursor: pointer;
+}
+
+.button-primary,
+.button-secondary {
+  transition:
+    background-color var(--transition-hover),
+    border-color var(--transition-hover);
+}
+
+/**
+ * Hover only on devices with a mouse, so a tap on a touch screen does not
+ * leave a stuck hover state. Colors as in components.png: the primary button
+ * turns light, the secondary one gets a soft fill.
+ */
+@media (hover: hover) {
+  .button-primary:not(:disabled, [aria-disabled='true']):hover {
+    border-color: var(--color-light);
+    background-color: var(--color-light);
+  }
+
+  .button-secondary:not(:disabled, [aria-disabled='true']):hover {
+    background-color: var(--color-accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary,
+  .button-secondary {
+    transition: none;
+  }
+}
