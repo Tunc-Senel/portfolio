@@ -1,0 +1,11 @@
+/**
+ * Temporary bar for the language switch until the header exists.
+ */
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}

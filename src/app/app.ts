@@ -2,9 +2,10 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { LanguageService } from './services/language.service';
+import { LanguageSwitch } from './shared/language-switch/language-switch';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [LanguageSwitch, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
