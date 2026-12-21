@@ -4,11 +4,20 @@
  */
 export interface Translations {
   languageSwitch: LanguageSwitchTexts;
+  legalNotice: LegalTexts;
   navigation: NavigationTexts;
+  privacyPolicy: LegalTexts;
 }
 
 export interface LanguageSwitchTexts {
   label: string;
+}
+
+/**
+ * Shared by legal notice and privacy policy, because both use one layout.
+ */
+export interface LegalTexts {
+  title: string;
 }
 
 export interface NavigationTexts {

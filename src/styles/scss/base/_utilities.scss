@@ -4,6 +4,17 @@
   box-sizing: border-box;
 }
 
+/**
+ * Links to a section scroll smoothly, unless the user prefers less motion.
+ * Limited to the home page, so the legal pages open at the top at once
+ * instead of visibly scrolling up.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(app-home) {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
 }
