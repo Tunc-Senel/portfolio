@@ -48,7 +48,7 @@
     order: 1;
     align-items: center;
     gap: 1.25rem;
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-s);
   }
 }
 
@@ -79,7 +79,6 @@
 
 .footer__link {
   text-decoration: none;
-  transition: color var(--transition-hover);
 }
 
 .footer__social {
@@ -97,14 +96,13 @@
 }
 
 /**
- * Lies on top of the normal icon and fades in, because a changed image
- * source cannot be animated.
+ * Lies on top of the normal icon and is only visible on hover, because CSS
+ * cannot change the source of an image.
  */
 .footer__icon--hover {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity var(--transition-hover);
 }
 
 .footer__icon--mobile {
@@ -128,12 +126,5 @@
 
   .footer__social:hover .footer__icon--hover {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer__link,
-  .footer__icon--hover {
-    transition: none;
   }
 }

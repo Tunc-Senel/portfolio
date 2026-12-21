@@ -18,12 +18,12 @@
 .logo__name {
   color: var(--color-light);
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: var(--font-size-s);
 }
 
 .logo__role {
   margin-block-start: 0.125rem;
-  font-size: 0.875rem;
+  font-size: var(--font-size-s);
   font-weight: var(--font-weight-light);
 }
 

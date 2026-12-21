@@ -25,7 +25,6 @@
   --font-weight-medium: 500;
   --font-weight-bold: 700;
 
-  --font-size-xs: 0.875rem;
   --font-size-s: 1rem;
   --font-size-m: 1.125rem;
   --font-size-l: 1.5rem;
@@ -40,5 +39,5 @@
   --space-section: clamp(3rem, -0.2143rem + 16.0714vw, 7.5rem);
 
   --radius-pill: 100px;
-  --transition-hover: 0.2s ease-in-out;
+  --transition-hover: 0.2s ease-in;
 }
