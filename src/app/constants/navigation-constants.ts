@@ -17,3 +17,9 @@ export const NAVIGATION_LINKS: readonly NavigationLink[] = [
  * so a short section is active too after a click on its link.
  */
 export const ACTIVE_SECTION_MARGIN: string = '-25% 0px -75%';
+
+/**
+ * Pause without a scroll event after which a jump to a section counts as
+ * finished. Longer than the gap between two events of a smooth scroll.
+ */
+export const SCROLL_SETTLE_MS: number = 150;
