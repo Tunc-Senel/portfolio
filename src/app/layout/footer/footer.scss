@@ -1,0 +1,139 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+/**
+ * The auto margin moves the footer to the bottom of the screen on pages that
+ * are shorter than the screen.
+ */
+:host {
+  display: block;
+  margin-block-start: auto;
+}
+
+.footer {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+/**
+ * Minimum instead of a fixed height, so the footer grows with a larger font
+ * size in the browser and nothing overflows.
+ */
+.footer__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 13.375rem;
+  padding-block: 5rem 3.75rem;
+
+  @include bp.respond('tablet') {
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    padding-block: 2rem;
+  }
+}
+
+/**
+ * On small screens the legal links and the copyright come last.
+ */
+.footer__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  font-size: var(--font-size-m);
+  line-height: 1;
+
+  @include bp.respond('tablet') {
+    order: 1;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: var(--font-size-xs);
+  }
+}
+
+.footer__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__list--legal {
+  flex-direction: column;
+  gap: 0.875rem;
+
+  @include bp.respond('tablet') {
+    flex-direction: row;
+    gap: 2.1875rem;
+  }
+}
+
+.footer__list--social {
+  gap: 1rem;
+
+  @include bp.respond('tablet') {
+    gap: 1.5rem;
+  }
+}
+
+.footer__link {
+  text-decoration: none;
+  transition: color var(--transition-hover);
+}
+
+.footer__social {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+}
+
+.footer__icon {
+  width: 30px;
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}
+
+/**
+ * Lies on top of the normal icon and fades in, because a changed image
+ * source cannot be animated.
+ */
+.footer__icon--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition-hover);
+}
+
+.footer__icon--mobile {
+  display: none;
+
+  @include bp.respond('tablet') {
+    display: block;
+  }
+}
+
+.footer__link:focus-visible,
+.footer__social:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-light);
+  }
+
+  .footer__social:hover .footer__icon--hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__link,
+  .footer__icon--hover {
+    transition: none;
+  }
+}

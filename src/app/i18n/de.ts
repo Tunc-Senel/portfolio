@@ -1,6 +1,11 @@
 import { Translations } from '../models/translations';
 
 export const DE: Translations = {
+  footer: {
+    label: 'Rechtliches',
+    legalNotice: 'Impressum',
+    privacyPolicy: 'Datenschutzerklärung',
+  },
   languageSwitch: {
     label: 'Sprache wählen',
   },
@@ -16,5 +21,10 @@ export const DE: Translations = {
   },
   privacyPolicy: {
     title: 'Datenschutzerklärung',
+  },
+  social: {
+    email: 'E-Mail schreiben',
+    github: 'GitHub-Profil',
+    linkedin: 'LinkedIn-Profil',
   },
 };

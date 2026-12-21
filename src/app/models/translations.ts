@@ -3,10 +3,18 @@
  * so a missing text stops the build instead of showing up as a gap.
  */
 export interface Translations {
+  footer: FooterTexts;
   languageSwitch: LanguageSwitchTexts;
   legalNotice: LegalTexts;
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
+  social: SocialTexts;
+}
+
+export interface FooterTexts {
+  label: string;
+  legalNotice: string;
+  privacyPolicy: string;
 }
 
 export interface LanguageSwitchTexts {
@@ -26,4 +34,13 @@ export interface NavigationTexts {
   skills: string;
   projects: string;
   contact: string;
+}
+
+/**
+ * Read out by screen readers, because the links only show an icon.
+ */
+export interface SocialTexts {
+  email: string;
+  github: string;
+  linkedin: string;
 }

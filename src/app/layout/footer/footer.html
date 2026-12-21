@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="content footer__inner">
+    <div class="footer__info">
+      <nav [attr.aria-label]="languageService.texts().footer.label">
+        <ul class="footer__list footer__list--legal">
+          <li>
+            <a class="footer__link" routerLink="/legal-notice">
+              {{ languageService.texts().footer.legalNotice }}
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" routerLink="/privacy-policy">
+              {{ languageService.texts().footer.privacyPolicy }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p>© Tunc Senel {{ year }}</p>
+    </div>
+    <app-logo />
+    <ul class="footer__list footer__list--social">
+      @for (link of socialLinks; track link.icon) {
+        <li>
+          <a
+            class="footer__social"
+            [href]="link.url"
+            [attr.aria-label]="languageService.texts().social[link.textKey]"
+            [attr.rel]="link.isExternal ? 'noopener noreferrer' : null"
+            [attr.target]="link.isExternal ? '_blank' : null"
+          >
+            <img class="footer__icon" src="icons/{{ link.icon }}-dark.png" alt="" />
+            <img
+              class="footer__icon footer__icon--hover"
+              src="icons/{{ link.icon }}-dark-hover.png"
+              alt=""
+            />
+            <img
+              class="footer__icon footer__icon--mobile"
+              src="icons/{{ link.icon }}-filled.png"
+              alt=""
+            />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>
