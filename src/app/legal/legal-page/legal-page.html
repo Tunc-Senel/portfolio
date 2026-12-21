@@ -1,0 +1,33 @@
+<app-header />
+<main class="content">
+  <div class="legal-page">
+    <a
+      class="legal-page__back"
+      routerLink="/"
+      [attr.aria-label]="languageService.texts().legalPage.back"
+    >
+      <img class="legal-page__back-icon" src="icons/arrow-back.png" alt="" />
+    </a>
+    <h1 class="legal-page__title">{{ texts().title }}</h1>
+    @for (section of texts().sections; track section.heading) {
+      <section class="legal-page__section">
+        <h2 class="legal-page__heading">{{ section.heading }}</h2>
+        @if (section.items; as items) {
+          <ul class="legal-page__list">
+            @for (item of items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="legal-page__text">{{ paragraph }}</p>
+        }
+        @if (section.emailLabel; as emailLabel) {
+          <p class="legal-page__text">
+            {{ emailLabel }}: <a class="legal-page__link" href="mailto:{{ email }}">{{ email }}</a>
+          </p>
+        }
+      </section>
+    }
+  </div>
+</main>

@@ -1,0 +1,82 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+/**
+ * On large screens the text is indented against the logo and limited in
+ * width, so the lines stay readable. Long words like email addresses break
+ * instead of widening the page.
+ */
+.legal-page {
+  max-width: 66.3125rem;
+  padding-block: 4.5rem 6.375rem;
+  padding-inline-start: clamp(0rem, -6.5rem + 13.5417vw, 5.6875rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+
+  @include bp.respond('tablet') {
+    padding-block: 2rem 4.75rem;
+  }
+}
+
+/**
+ * Only on small screens, where the links of the menu bar are hidden.
+ */
+.legal-page__back {
+  display: none;
+
+  @include bp.respond('tablet') {
+    display: inline-block;
+    margin-block-end: 1.75rem;
+  }
+}
+
+.legal-page__back-icon {
+  width: 34px;
+}
+
+.legal-page__title {
+  margin-block-end: clamp(2.125rem, 1.5179rem + 3.0357vw, 4.25rem);
+  color: var(--color-accent);
+  font-size: clamp(2rem, 1.6071rem + 1.9643vw, 3.375rem);
+  line-height: 1;
+}
+
+.legal-page__section + .legal-page__section {
+  margin-block-start: 1.5rem;
+}
+
+.legal-page__heading {
+  font-family: var(--font-base);
+  font-size: 1.1875rem;
+  font-weight: var(--font-weight-bold);
+}
+
+/**
+ * The first heading is the main one and stands out, as in the design.
+ */
+.legal-page__section:first-of-type .legal-page__heading {
+  margin-block-end: 1rem;
+  font-size: var(--font-size-l);
+}
+
+.legal-page__list {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.legal-page__text + .legal-page__text {
+  margin-block-start: 1.2em;
+}
+
+.legal-page__link {
+  color: var(--color-accent);
+}
+
+.legal-page__back:focus-visible,
+.legal-page__link:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 4px;
+}

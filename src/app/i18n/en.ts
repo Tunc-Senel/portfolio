@@ -11,6 +11,47 @@ export const EN: Translations = {
   },
   legalNotice: {
     title: 'Legal Notice',
+    sections: [
+      {
+        heading: 'Imprint',
+        items: [
+          '[PLATZHALTER: Name]',
+          '[PLATZHALTER: Street and house number]',
+          '[PLATZHALTER: Postcode and city]',
+        ],
+      },
+      {
+        heading: 'Contact',
+        emailLabel: 'Email',
+      },
+      {
+        heading: 'Acceptance of terms',
+        paragraphs: ['[PLATZHALTER: Text Acceptance of terms]'],
+      },
+      {
+        heading: 'Scope and ownership of the product',
+        paragraphs: ['[PLATZHALTER: Text Scope and ownership of the product]'],
+      },
+      {
+        heading: 'Proprietary rights',
+        paragraphs: ['[PLATZHALTER: Text Proprietary rights]'],
+      },
+      {
+        heading: 'Use of the product',
+        paragraphs: ['[PLATZHALTER: Text Use of the product]'],
+      },
+      {
+        heading: 'Disclaimer of warranties and limitation of liability',
+        paragraphs: ['[PLATZHALTER: Text Disclaimer of warranties and limitation of liability]'],
+      },
+      {
+        heading: 'Indemnity',
+        paragraphs: ['[PLATZHALTER: Text Indemnity]'],
+      },
+    ],
+  },
+  legalPage: {
+    back: 'Back to the home page',
   },
   navigation: {
     label: 'Main navigation',
@@ -21,6 +62,37 @@ export const EN: Translations = {
   },
   privacyPolicy: {
     title: 'Privacy Policy',
+    sections: [
+      {
+        heading: 'Controller',
+        items: [
+          '[PLATZHALTER: Name]',
+          '[PLATZHALTER: Street and house number]',
+          '[PLATZHALTER: Postcode and city]',
+        ],
+        emailLabel: 'Email',
+      },
+      {
+        heading: 'Hosting',
+        paragraphs: ['[PLATZHALTER: Text Hosting]'],
+      },
+      {
+        heading: 'Contact form',
+        paragraphs: ['[PLATZHALTER: Text Contact form]'],
+      },
+      {
+        heading: 'Local storage',
+        paragraphs: ['[PLATZHALTER: Text Local storage]'],
+      },
+      {
+        heading: 'External links',
+        paragraphs: ['[PLATZHALTER: Text External links]'],
+      },
+      {
+        heading: 'Your rights',
+        paragraphs: ['[PLATZHALTER: Text Your rights]'],
+      },
+    ],
   },
   social: {
     email: 'Write an email',

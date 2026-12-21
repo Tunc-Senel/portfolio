@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 
-import { Header } from '../../layout/header/header';
 import { LanguageService } from '../../services/language.service';
+import { LegalPage } from '../legal-page/legal-page';
 
 @Component({
-  imports: [Header],
+  imports: [LegalPage],
   selector: 'app-legal-notice',
   templateUrl: './legal-notice.html',
 })

@@ -6,6 +6,7 @@ export interface Translations {
   footer: FooterTexts;
   languageSwitch: LanguageSwitchTexts;
   legalNotice: LegalTexts;
+  legalPage: LegalPageTexts;
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
   social: SocialTexts;
@@ -26,6 +27,22 @@ export interface LanguageSwitchTexts {
  */
 export interface LegalTexts {
   title: string;
+  sections: readonly LegalSection[];
+}
+
+/**
+ * With an email label, the section ends with the email address as a link.
+ * The address itself is a constant, so it is only maintained in one place.
+ */
+export interface LegalSection {
+  heading: string;
+  items?: readonly string[];
+  paragraphs?: readonly string[];
+  emailLabel?: string;
+}
+
+export interface LegalPageTexts {
+  back: string;
 }
 
 export interface NavigationTexts {
