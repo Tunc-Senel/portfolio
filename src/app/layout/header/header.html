@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="content header__inner">
+    <app-logo />
+    <nav class="header__nav" [attr.aria-label]="languageService.texts().navigation.label">
+      <ul class="header__list">
+        @for (link of links; track link.fragment) {
+          <li>
+            <a
+              class="header__link"
+              routerLink="/"
+              [fragment]="link.fragment"
+              [attr.aria-current]="activeSection() === link.fragment ? 'location' : null"
+            >
+              {{ languageService.texts().navigation[link.textKey] }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <app-language-switch class="header__switch" />
+  </div>
+</header>

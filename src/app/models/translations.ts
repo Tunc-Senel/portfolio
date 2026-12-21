@@ -21,6 +21,7 @@ export interface LegalTexts {
 }
 
 export interface NavigationTexts {
+  label: string;
   whyMe: string;
   skills: string;
   projects: string;

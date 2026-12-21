@@ -8,6 +8,7 @@ export const EN: Translations = {
     title: 'Legal Notice',
   },
   navigation: {
+    label: 'Main navigation',
     whyMe: 'Why me',
     skills: 'Skills',
     projects: 'Projects',

@@ -8,6 +8,7 @@ export const DE: Translations = {
     title: 'Impressum',
   },
   navigation: {
+    label: 'Hauptnavigation',
     whyMe: 'Warum ich',
     skills: 'Skills',
     projects: 'Projekte',

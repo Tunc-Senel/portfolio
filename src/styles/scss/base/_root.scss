@@ -2,6 +2,8 @@
  * Colors, fonts and font weights are taken from Figma.
  * Sizes and spacing are estimated from the design images. Fluid values grow
  * linearly from a 320px to a 1440px wide viewport and stay fixed outside.
+ * --space-section already ends at 768px: from there on it is larger than the
+ * sticky header, so a link to a section never hides its title.
  * --content-max-width is the desktop frame; on wider screens only the
  * background of a section spans the full width.
  */
@@ -33,9 +35,9 @@
   --font-size-name: clamp(2.75rem, 1.8214rem + 4.6429vw, 6rem);
 
   --content-max-width: 1440px;
-  --header-height: 6.25rem;
-  --space-page: clamp(1rem, -0.8571rem + 9.2857vw, 7.5rem);
-  --space-section: clamp(3rem, 1.7143rem + 6.4286vw, 7.5rem);
+  --header-height: 6.5rem;
+  --space-page: clamp(1rem, -0.6607rem + 8.3036vw, 6.8125rem);
+  --space-section: clamp(3rem, -0.2143rem + 16.0714vw, 7.5rem);
 
   --radius-pill: 100px;
   --transition-hover: 0.2s ease-in-out;
