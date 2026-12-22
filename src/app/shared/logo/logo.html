@@ -1,5 +1,5 @@
-<a class="logo" routerLink="/">
-  <img class="logo__icon" src="icons/logo-dark.png" alt="" />
+<a class="logo" routerLink="/" [class.logo--light]="variant() === 'light'">
+  <img class="logo__icon" [src]="icon()" alt="" />
   <span class="logo__name">T.Senel</span>
   <span class="logo__role">developer</span>
 </a>

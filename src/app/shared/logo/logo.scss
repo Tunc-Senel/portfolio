@@ -11,8 +11,11 @@
   text-decoration: none;
 }
 
+/**
+ * Set by height, because the icons of the variants differ in width.
+ */
 .logo__icon {
-  width: 53px;
+  height: 38px;
 }
 
 .logo__name {
@@ -27,7 +30,15 @@
   font-weight: var(--font-weight-light);
 }
 
+.logo--light .logo__role {
+  color: var(--color-accent);
+}
+
 .logo:focus-visible {
   outline: 2px solid var(--color-dark);
   outline-offset: 4px;
+}
+
+.logo--light:focus-visible {
+  outline-color: var(--color-light);
 }
