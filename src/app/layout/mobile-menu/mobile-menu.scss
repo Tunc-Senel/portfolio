@@ -1,0 +1,118 @@
+:host {
+  display: block;
+}
+
+.mobile-menu__toggle {
+  position: relative;
+  display: block;
+}
+
+.mobile-menu__icon {
+  height: 32px;
+}
+
+/**
+ * Lies on top of the normal icon and fades in, so the change is soft.
+ */
+.mobile-menu__icon--hover {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  opacity: 0;
+  transition: opacity var(--transition-hover);
+}
+
+.mobile-menu__toggle:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 4px;
+}
+
+/**
+ * Centered in the inner box of the header, which is its containing block.
+ * Without a top value it keeps its place in the flow, right below the
+ * toggle. On narrow screens the oval shrinks to the space between the page
+ * paddings and the spacing of the links with it, so they stay inside.
+ */
+.mobile-menu__overlay {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-menu-gap);
+  width: min(22.1875rem, 100% - 2 * var(--space-page));
+  margin-inline: auto;
+  aspect-ratio: 623 / 652;
+  background-image: url('/images/oval-menu.png');
+  background-size: 100% 100%;
+}
+
+/**
+ * Angular keeps the overlay in the page until the fade out has ended.
+ */
+.mobile-menu__overlay--enter {
+  animation: mobile-menu-fade var(--duration-menu) ease-in-out;
+}
+
+.mobile-menu__overlay--leave {
+  animation: mobile-menu-fade var(--duration-menu) ease-in-out reverse forwards;
+}
+
+@keyframes mobile-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-menu-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/**
+ * Josefin Sans sits high in its line box. The uneven padding moves the
+ * letters to the center of the focus outline.
+ */
+.mobile-menu__link {
+  display: block;
+  padding-block: 0.625rem 0.375rem;
+  color: var(--color-dark);
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--transition-hover);
+}
+
+.mobile-menu__link:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .mobile-menu__toggle:hover .mobile-menu__icon--hover {
+    opacity: 1;
+  }
+
+  .mobile-menu__link:hover {
+    color: var(--color-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__icon--hover,
+  .mobile-menu__link {
+    transition: none;
+  }
+
+  .mobile-menu__overlay--enter,
+  .mobile-menu__overlay--leave {
+    animation: none;
+  }
+}

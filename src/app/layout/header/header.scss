@@ -1,23 +1,64 @@
 @use '../../../styles/scss/abstract/breakpoints' as bp;
 
+/**
+ * Sticky only on large screens. On small ones bar and open menu scroll away
+ * with the page, as in the Figma prototype. The z-index keeps the overlay
+ * of the mobile menu in front of the sections.
+ */
 :host {
   position: sticky;
   z-index: 1;
   inset-block-start: 0;
   display: block;
+
+  @include bp.respond('tablet') {
+    position: relative;
+  }
 }
 
 .header {
   background-color: var(--color-accent);
   color: var(--color-dark);
+
+  @include bp.respond('tablet') {
+    background-color: var(--color-dark);
+  }
 }
 
+/**
+ * Positioned, so the overlay of the mobile menu can center itself in it.
+ */
 .header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   gap: clamp(2.5rem, -8.6429rem + 23.2143vw, 12.25rem);
   height: var(--header-height);
   padding-block: 1rem;
+
+  @include bp.respond('tablet') {
+    align-items: flex-start;
+    height: auto;
+    padding-block: 1.5rem 1rem;
+  }
+}
+
+/**
+ * The bar is light blue on large screens and dark on small ones, so each
+ * size shows the logo in its own color.
+ */
+.header__logo {
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}
+
+.header__logo--mobile {
+  display: none;
+
+  @include bp.respond('tablet') {
+    display: block;
+  }
 }
 
 /**
@@ -30,6 +71,22 @@
   flex: 1 1 0;
   justify-content: flex-end;
   min-width: 0;
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}
+
+/**
+ * Takes over links and language switch on small screens.
+ */
+.header__mobile-menu {
+  display: none;
+
+  @include bp.respond('tablet') {
+    display: block;
+    margin-inline-start: auto;
+  }
 }
 
 /**

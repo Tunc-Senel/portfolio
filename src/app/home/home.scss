@@ -1,7 +1,34 @@
+@use '../../styles/scss/abstract/breakpoints' as bp;
+
 :host {
   display: block;
 }
 
+/**
+ * On large screens the bar sits below the hero, on small ones above it as
+ * in home-mobile.jpg. The order moves it up without a second header.
+ */
+.home {
+  @include bp.respond('tablet') {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.home__header {
+  @include bp.respond('tablet') {
+    order: -1;
+  }
+}
+
+/**
+ * The auto margins of .content would shrink a flex item to its content,
+ * the full width keeps the sections as wide as before.
+ */
 .home__section {
   padding-block: var(--space-section);
+
+  @include bp.respond('tablet') {
+    width: 100%;
+  }
 }

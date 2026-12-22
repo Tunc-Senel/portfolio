@@ -23,6 +23,7 @@ import { NavigationLink } from '../../models/navigation';
 import { LanguageService } from '../../services/language.service';
 import { LanguageSwitch } from '../../shared/language-switch/language-switch';
 import { Logo } from '../../shared/logo/logo';
+import { MobileMenu } from '../mobile-menu/mobile-menu';
 
 /**
  * Placed by each page instead of the app component, because on the home page
@@ -30,7 +31,7 @@ import { Logo } from '../../shared/logo/logo';
  */
 @Component({
   host: { '(window:scroll)': 'onScroll()' },
-  imports: [LanguageSwitch, Logo, RouterLink],
+  imports: [LanguageSwitch, Logo, MobileMenu, RouterLink],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

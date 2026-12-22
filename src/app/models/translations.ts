@@ -7,6 +7,7 @@ export interface Translations {
   languageSwitch: LanguageSwitchTexts;
   legalNotice: LegalTexts;
   legalPage: LegalPageTexts;
+  mobileMenu: MobileMenuTexts;
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
   social: SocialTexts;
@@ -43,6 +44,14 @@ export interface LegalSection {
 
 export interface LegalPageTexts {
   back: string;
+}
+
+/**
+ * Read out by screen readers, because the toggle only shows an icon.
+ */
+export interface MobileMenuTexts {
+  open: string;
+  close: string;
 }
 
 export interface NavigationTexts {

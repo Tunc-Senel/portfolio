@@ -57,6 +57,10 @@ export const DE: Translations = {
   legalPage: {
     back: 'Zurück zur Startseite',
   },
+  mobileMenu: {
+    open: 'Menü öffnen',
+    close: 'Menü schließen',
+  },
   navigation: {
     label: 'Hauptnavigation',
     whyMe: 'Warum ich',

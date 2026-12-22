@@ -1,0 +1,36 @@
+<button
+  type="button"
+  class="mobile-menu__toggle"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-label]="
+    isOpen() ? languageService.texts().mobileMenu.close : languageService.texts().mobileMenu.open
+  "
+  (click)="toggle()"
+>
+  @if (isOpen()) {
+    <img class="mobile-menu__icon" src="icons/close.png" alt="" />
+    <img class="mobile-menu__icon mobile-menu__icon--hover" src="icons/close-hover.png" alt="" />
+  } @else {
+    <img class="mobile-menu__icon" src="icons/burger.png" alt="" />
+    <img class="mobile-menu__icon mobile-menu__icon--hover" src="icons/burger-hover.png" alt="" />
+  }
+</button>
+@if (isOpen()) {
+  <nav
+    class="mobile-menu__overlay"
+    animate.enter="mobile-menu__overlay--enter"
+    animate.leave="mobile-menu__overlay--leave"
+    [attr.aria-label]="languageService.texts().navigation.label"
+  >
+    <ul class="mobile-menu__list">
+      @for (link of links; track link.fragment) {
+        <li>
+          <a class="mobile-menu__link" routerLink="/" [fragment]="link.fragment" (click)="close()">
+            {{ languageService.texts().navigation[link.textKey] }}
+          </a>
+        </li>
+      }
+    </ul>
+    <app-language-switch />
+  </nav>
+}

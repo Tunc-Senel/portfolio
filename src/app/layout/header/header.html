@@ -1,6 +1,7 @@
 <header class="header">
   <div class="content header__inner">
-    <app-logo />
+    <app-logo class="header__logo" />
+    <app-logo class="header__logo--mobile" variant="light" />
     <nav class="header__nav" [attr.aria-label]="languageService.texts().navigation.label">
       <ul class="header__list">
         @for (link of links; track link.fragment) {
@@ -18,5 +19,6 @@
       </ul>
     </nav>
     <app-language-switch class="header__switch" />
+    <app-mobile-menu class="header__mobile-menu" />
   </div>
 </header>
