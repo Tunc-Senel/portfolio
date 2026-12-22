@@ -1,5 +1,8 @@
 <a class="logo" routerLink="/" [class.logo--light]="variant() === 'light'">
   <img class="logo__icon" [src]="icon()" alt="" />
+  @if (variant() === 'light') {
+    <img class="logo__icon logo__icon--hover" src="icons/logo-hover.png" alt="" />
+  }
   <span class="logo__name">T.Senel</span>
   <span class="logo__role">developer</span>
 </a>

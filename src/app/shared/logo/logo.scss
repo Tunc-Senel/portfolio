@@ -3,6 +3,7 @@
 }
 
 .logo {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,6 +17,20 @@
  */
 .logo__icon {
   height: 38px;
+  transition: opacity var(--transition-hover);
+}
+
+/**
+ * Lies centered on top of the normal icon and takes no space, so the wider
+ * image does not move the text.
+ */
+.logo__icon--hover {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  max-width: none;
+  opacity: 0;
+  transform: translateX(-50%);
 }
 
 .logo__name {
@@ -41,4 +56,24 @@
 
 .logo--light:focus-visible {
   outline-color: var(--color-light);
+}
+
+/**
+ * Only the light logo has a hover icon. The normal one fades out, because it
+ * would stay visible behind the wider shape.
+ */
+@media (hover: hover) {
+  .logo--light:hover .logo__icon {
+    opacity: 0;
+  }
+
+  .logo--light:hover .logo__icon--hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__icon {
+    transition: none;
+  }
 }
