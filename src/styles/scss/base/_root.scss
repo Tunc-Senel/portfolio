@@ -4,9 +4,11 @@
  * linearly from a 320px to a 1440px wide viewport and stay fixed outside.
  * --space-section already ends at 768px: from there on it is larger than the
  * sticky header, so a link to a section never hides its title.
+ * --font-size-subtitle and --font-size-name grow from 769px on instead, so
+ * both lines fit next to the photo in the hero.
  * --space-menu-gap grows from 320px to 400px, where the oval of the mobile
  * menu reaches its full size.
- * --duration-menu fades the mobile menu in and out, a bit slower than hover.
+ * --duration-slow is for large or soft changes: mobile menu, hero shape, logo.
  * --content-max-width is the desktop frame; on wider screens only the
  * background of a section spans the full width.
  */
@@ -19,6 +21,7 @@
   --color-success: #97e163;
   --color-accent-soft: rgba(137, 188, 217, 0.12);
   --color-accent-faint: rgba(137, 188, 217, 0.07);
+  --color-light-soft: rgba(248, 245, 236, 0.12);
 
   --font-display: 'Anta', sans-serif;
   --font-base: 'Josefin Sans', sans-serif;
@@ -32,9 +35,9 @@
   --font-size-m: 1.125rem;
   --font-size-l: 1.5rem;
 
-  --font-size-subtitle: clamp(1.25rem, 0.8929rem + 1.7857vw, 2.5rem);
+  --font-size-subtitle: clamp(1.5rem, 0.3539rem + 2.3845vw, 2.5rem);
   --font-size-section-title: clamp(2.5rem, 2.0714rem + 2.1429vw, 4rem);
-  --font-size-name: clamp(2.75rem, 1.8214rem + 4.6429vw, 6rem);
+  --font-size-name: clamp(3rem, 1.2079rem + 4.769vw, 5.5rem);
 
   --content-max-width: 1440px;
   --header-height: 6.5rem;
@@ -44,5 +47,5 @@
 
   --radius-pill: 100px;
   --transition-hover: 0.2s ease-in;
-  --duration-menu: 0.4s;
+  --duration-slow: 0.4s;
 }

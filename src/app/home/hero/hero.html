@@ -1,0 +1,40 @@
+<section class="hero" aria-labelledby="hero-name">
+  <div class="content hero__inner">
+    <div class="hero__picture">
+      <img class="hero__photo" src="images/hero-photo.png" alt="Tunc Senel" />
+    </div>
+    <div class="hero__info">
+      <app-logo variant="light" />
+      <h1 id="hero-name" class="hero__name">Tunc Senel</h1>
+      <p class="hero__role">Frontend Developer</p>
+      <a
+        class="arrow-button hero__arrow"
+        routerLink="/"
+        fragment="why-me"
+        [attr.aria-label]="languageService.texts().hero.scrollDown"
+      >
+        <img class="arrow-button__icon" src="icons/arrow-down.png" alt="" />
+      </a>
+      <ul class="hero__social-list">
+        @for (link of socialLinks; track link.icon) {
+          <li>
+            <a
+              class="hero__social"
+              [href]="link.url"
+              [attr.aria-label]="languageService.texts().social[link.textKey]"
+              [attr.rel]="link.isExternal ? 'noopener noreferrer' : null"
+              [attr.target]="link.isExternal ? '_blank' : null"
+            >
+              <img class="hero__social-icon" src="icons/{{ link.icon }}.png" alt="" />
+              <img
+                class="hero__social-icon hero__social-icon--hover"
+                src="icons/{{ link.icon }}-hover.png"
+                alt=""
+              />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

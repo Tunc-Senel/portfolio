@@ -6,6 +6,9 @@ export const EN: Translations = {
     legalNotice: 'Legal notice',
     privacyPolicy: 'Privacy policy',
   },
+  hero: {
+    scrollDown: 'To the next section',
+  },
   languageSwitch: {
     label: 'Choose language',
   },

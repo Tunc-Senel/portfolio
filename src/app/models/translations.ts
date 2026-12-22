@@ -4,6 +4,7 @@
  */
 export interface Translations {
   footer: FooterTexts;
+  hero: HeroTexts;
   languageSwitch: LanguageSwitchTexts;
   legalNotice: LegalTexts;
   legalPage: LegalPageTexts;
@@ -17,6 +18,13 @@ export interface FooterTexts {
   label: string;
   legalNotice: string;
   privacyPolicy: string;
+}
+
+/**
+ * Read out by screen readers, because the link only shows an arrow.
+ */
+export interface HeroTexts {
+  scrollDown: string;
 }
 
 export interface LanguageSwitchTexts {

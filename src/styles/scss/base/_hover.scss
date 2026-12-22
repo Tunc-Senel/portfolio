@@ -6,6 +6,7 @@
   cursor: pointer;
 }
 
+.arrow-button,
 .button-primary,
 .button-secondary {
   transition:
@@ -16,12 +17,16 @@
 /**
  * Hover only on devices with a mouse, so a tap on a touch screen does not
  * leave a stuck hover state. Colors as in components.png: the primary button
- * turns light, the secondary one gets a soft fill.
+ * turns light, the secondary one and the arrow links get a soft fill.
  */
 @media (hover: hover) {
   .button-primary:not(:disabled, [aria-disabled='true']):hover {
     border-color: var(--color-light);
     background-color: var(--color-light);
+  }
+
+  .arrow-button:hover {
+    background-color: var(--color-light-soft);
   }
 
   .button-secondary:not(:disabled, [aria-disabled='true']):hover {
@@ -30,6 +35,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .arrow-button,
   .button-primary,
   .button-secondary {
     transition: none;

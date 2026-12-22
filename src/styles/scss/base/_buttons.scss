@@ -27,6 +27,29 @@
 }
 
 /**
+ * Links that scroll down from the hero and back up to it. The image only
+ * contains the arrow, border and shape come from here.
+ */
+.arrow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 89px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.arrow-button__icon {
+  height: 50px;
+}
+
+.arrow-button:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 4px;
+}
+
+/**
  * Disabled buttons on the dark background (Send, Code a Cuisine).
  * Links have no disabled state, so they use aria-disabled, which also tells
  * screen readers. The opacity is estimated from components.png, where the

@@ -52,11 +52,11 @@
  * Angular keeps the overlay in the page until the fade out has ended.
  */
 .mobile-menu__overlay--enter {
-  animation: mobile-menu-fade var(--duration-menu) ease-in-out;
+  animation: mobile-menu-fade var(--duration-slow) ease-in-out;
 }
 
 .mobile-menu__overlay--leave {
-  animation: mobile-menu-fade var(--duration-menu) ease-in-out reverse forwards;
+  animation: mobile-menu-fade var(--duration-slow) ease-in-out reverse forwards;
 }
 
 @keyframes mobile-menu-fade {

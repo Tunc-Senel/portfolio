@@ -10,6 +10,9 @@ export const DE: Translations = {
     legalNotice: 'Impressum',
     privacyPolicy: 'Datenschutzerklärung',
   },
+  hero: {
+    scrollDown: 'Zum nächsten Abschnitt',
+  },
   languageSwitch: {
     label: 'Sprache wählen',
   },
