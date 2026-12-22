@@ -1,92 +1,55 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
 :host {
   display: block;
 }
 
 /**
- * Fills the first screen together with the menu bar below. The minimum keeps
- * the content inside on very low screens.
- * The photo takes the same share of the height as in home.jpg (662 of 746px)
- * and gets smaller only where the text next to it needs the width: 12.4 times
- * its font size for the job title, 1rem for the scrollbar.
+ * Fills the first screen together with the menu bar. The measures come from
+ * the home page.
  */
 .hero {
-  --hero-height: max(100vh - var(--header-height), 27rem);
-  --hero-gap: 2.125rem;
-  --hero-text-width: 12.4 * var(--font-size-subtitle);
-  --hero-photo-width: min(
-    var(--hero-height) * 580 / 746,
-    min(100vw, var(--content-max-width)) - 2 *
-      var(--space-page) - var(--hero-gap) - var(--hero-text-width) - 1rem
-  );
-  --hero-photo-height: calc(var(--hero-photo-width) * 662 / 580);
-
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   height: var(--hero-height);
+
+  @include bp.respond-above('widescreen') {
+    justify-content: center;
+  }
 }
 
 /**
  * As high as the photo and at the bottom of the hero, so the photo stands on
- * the menu bar and the text is centered next to it.
+ * the menu bar and the text is centered next to it. Stacked, the photo starts
+ * at a fixed distance to the top.
  */
 .hero__inner {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--hero-gap);
   width: 100%;
   height: var(--hero-photo-height);
-}
 
-/**
- * The isolation keeps the z-index of the photo inside, below the open mobile
- * menu.
- */
-.hero__picture {
-  position: relative;
-  flex-shrink: 0;
-  width: var(--hero-photo-width);
-  height: 100%;
-  isolation: isolate;
-}
-
-/**
- * Both shapes stand on the bottom edge, the head of the photo rises above
- * them.
- */
-.hero__picture::before,
-.hero__picture::after {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
-  background-size: 100% 100%;
-  content: '';
-  transition: opacity var(--duration-slow) ease-in-out;
-}
-
-.hero__picture::before {
-  aspect-ratio: 1160 / 1234;
-  background-image: url('/images/oval-hero.png');
-}
-
-.hero__picture::after {
-  aspect-ratio: 1160 / 1251;
-  background-image: url('/images/oval-hero-hover.png');
-  opacity: 0;
+  @include bp.respond-below('desktop') {
+    flex-direction: column;
+    gap: 0;
+    height: 100%;
+    padding-block-start: var(--hero-space-top);
+  }
 }
 
 .hero__photo {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom;
+  flex-shrink: 0;
+  width: var(--hero-photo-width);
+  height: var(--hero-photo-height);
 }
 
 /**
  * Positioned, so the social icons keep their distance to the logo on every
- * screen height.
+ * screen height. On wide screens the text sits a bit lower than the middle of
+ * the photo, because the head rises above the shape.
  */
 .hero__info {
   position: relative;
@@ -96,19 +59,42 @@
   align-items: center;
   min-width: 0;
   text-align: center;
+
+  @include bp.respond-above('widescreen') {
+    inset-block-start: calc(var(--hero-photo-height) * 0.098);
+  }
+
+  @include bp.respond-below('desktop') {
+    position: static;
+    flex: none;
+  }
 }
 
+/**
+ * Name and title only get smaller where the photo leaves less width than they
+ * need: 5.5 and 12.4 times their font size.
+ */
 .hero__name {
   margin-block-start: 2.8125rem;
-  font-size: var(--font-size-name);
+  font-size: min(var(--font-size-name), var(--hero-text-width) / 5.5);
   line-height: 1;
+
+  @include bp.respond-below('desktop') {
+    font-size: var(--font-size-name);
+    margin-block-start: 0.875rem;
+  }
 }
 
 .hero__role {
   margin-block-start: 1.5rem;
-  font-size: var(--font-size-subtitle);
+  font-size: clamp(1rem, var(--hero-text-width) / 12.4, var(--font-size-subtitle));
   line-height: 1;
   text-transform: uppercase;
+
+  @include bp.respond-below('desktop') {
+    font-size: var(--font-size-subtitle);
+    margin-block-start: 0.8125rem;
+  }
 }
 
 /**
@@ -116,6 +102,14 @@
  */
 .hero__arrow {
   margin-block-start: max(1.5rem, var(--hero-photo-height) / 2 - 11.4375rem);
+
+  @include bp.respond-above('widescreen') {
+    margin-block-start: max(1.5rem, var(--hero-photo-height) / 2 - 13.3125rem);
+  }
+
+  @include bp.respond-below('desktop') {
+    margin-block-start: 1.625rem;
+  }
 }
 
 .hero__social-list {
@@ -128,6 +122,25 @@
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @include bp.respond-below('desktop') {
+    inset-block-start: var(--hero-space-top);
+    inset-inline-end: var(--space-page);
+  }
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}
+
+/**
+ * Stacked, the logo of the bar is close enough. On small screens the social
+ * links are only in the footer.
+ */
+.hero__logo {
+  @include bp.respond-below('desktop') {
+    display: none;
+  }
 }
 
 .hero__social {
@@ -155,24 +168,8 @@
   outline-offset: 4px;
 }
 
-/**
- * The normal shape fades out, because it would stay visible behind the
- * different outline of the hover shape.
- */
 @media (hover: hover) {
-  .hero__picture:hover::before {
-    opacity: 0;
-  }
-
-  .hero__picture:hover::after,
   .hero__social:hover .hero__social-icon--hover {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__picture::before,
-  .hero__picture::after {
-    transition: none;
   }
 }

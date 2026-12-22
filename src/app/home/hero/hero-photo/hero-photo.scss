@@ -1,0 +1,109 @@
+@use '../../../../styles/scss/abstract/breakpoints' as bp;
+
+$mask:
+  linear-gradient(#000, #000), url('/images/oval-hero.png'), url('/images/oval-hero-hover.png');
+
+/**
+ * The isolation keeps the z-index of the photo inside, below the open mobile
+ * menu.
+ */
+:host {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+/**
+ * Both shapes stand on the bottom edge, the head of the photo rises above
+ * them.
+ */
+:host::before,
+:host::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  background-size: 100% 100%;
+  content: '';
+  transition: opacity var(--duration-slow) ease-in-out;
+}
+
+:host::before {
+  aspect-ratio: 1160 / 1234;
+  background-image: url('/images/oval-hero.png');
+}
+
+:host::after {
+  aspect-ratio: 1160 / 1251;
+  background-image: url('/images/oval-hero-hover.png');
+  opacity: 0;
+}
+
+/**
+ * The mask cuts the bottom of the photo along the shape, while the head may
+ * rise above it: the upper half stays complete, the lower half ends at the
+ * normal shape. The hover shape is part of the mask too, but so large that it
+ * cuts nothing off until it shrinks to its real size on hover.
+ * On desktop there is no mask, the photo stands on the menu bar.
+ */
+.hero-photo__image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  mask-composite: add, intersect;
+  mask-position:
+    50% 0%,
+    50% 100%,
+    50% calc(100% + 1rem);
+  mask-repeat: no-repeat;
+  mask-size:
+    100% 50%,
+    100% auto,
+    200% auto;
+  object-fit: contain;
+  object-position: bottom;
+  transition:
+    mask-position var(--duration-slow) ease-in-out,
+    mask-size var(--duration-slow) ease-in-out;
+
+  @include bp.respond-above('widescreen') {
+    mask-image: $mask;
+  }
+
+  @include bp.respond-below('desktop') {
+    mask-image: $mask;
+  }
+}
+
+/**
+ * The normal shape fades out, because it would stay visible behind the
+ * different outline of the hover shape.
+ */
+@media (hover: hover) {
+  :host(:hover)::before {
+    opacity: 0;
+  }
+
+  :host(:hover)::after {
+    opacity: 1;
+  }
+
+  :host(:hover) .hero-photo__image {
+    mask-position:
+      50% 0%,
+      50% 100%,
+      50% 100%;
+    mask-size:
+      100% 50%,
+      100% auto,
+      100% auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host::before,
+  :host::after,
+  .hero-photo__image {
+    transition: none;
+  }
+}

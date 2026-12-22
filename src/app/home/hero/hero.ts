@@ -5,9 +5,10 @@ import { HERO_SOCIAL_LINKS } from '../../constants/link-constants';
 import { SocialLink } from '../../models/social-link';
 import { LanguageService } from '../../services/language.service';
 import { Logo } from '../../shared/logo/logo';
+import { HeroPhoto } from './hero-photo/hero-photo';
 
 @Component({
-  imports: [Logo, RouterLink],
+  imports: [HeroPhoto, Logo, RouterLink],
   selector: 'app-hero',
   styleUrl: './hero.scss',
   templateUrl: './hero.html',

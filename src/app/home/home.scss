@@ -7,16 +7,70 @@
 /**
  * On large screens the bar sits below the hero, on small ones above it as
  * in home-mobile.jpg. The order moves it up without a second header.
+ * The measures of the hero live here, because the mobile menu and the section
+ * below the hero need them too:
+ * - Desktop: the photo takes the same share of the height as in home.jpg (662
+ *   of 746px), the text gets the remaining width minus 1rem for the scrollbar.
+ *   In high windows it grows up to 60vw, so the title still has room.
+ * - Widescreen: the photo keeps its size from home-widescreen.png.
+ * - Below desktop, stacked: --hero-space is the height left after the fixed gaps, the text
+ *   and the arrow (10.1875rem). The photo fills it up to its width limit,
+ *   which leaves room for the social icons.
  */
 .home {
+  --hero-height: max(100vh - var(--header-height), 27rem);
+  --hero-gap: 2.125rem;
+  --hero-space-top: 1.3125rem;
+  --hero-photo-limit: 60vw;
+  --hero-photo-width: min(var(--hero-height) * 580 / 746, var(--hero-photo-limit));
+  --hero-photo-height: calc(var(--hero-photo-width) * 662 / 580);
+  --hero-text-width: calc(
+    min(100vw, var(--content-max-width)) - 2 *
+      var(--space-page) - var(--hero-gap) - var(--hero-photo-width) - 1rem
+  );
+
+  @include bp.respond-above('widescreen') {
+    --hero-height: max(100vh - var(--header-height), 29rem);
+    --hero-photo-height: min(45.125rem, var(--hero-height) - 4rem);
+    --hero-photo-width: calc(var(--hero-photo-height) * 580 / 722);
+  }
+
+  @include bp.respond-below('desktop') {
+    --hero-photo-limit: calc(100vw - 2 * var(--space-page) - 6rem);
+    --hero-space: calc(
+      var(--hero-height) - 10.1875rem - var(--font-size-name) - var(--font-size-subtitle)
+    );
+    --hero-photo-height: min(var(--hero-space) - 1rem, var(--hero-photo-limit) * 359 / 311);
+    --hero-photo-width: calc(var(--hero-photo-height) * 311 / 359);
+  }
+
   @include bp.respond('tablet') {
+    --hero-photo-limit: calc(100vw - 2rem);
+
     display: flex;
     flex-direction: column;
   }
 }
 
+/**
+ * Places the open mobile menu exactly on the shape behind the photo, with the
+ * same image, because oval-menu.png has a slightly different outline. On very
+ * low screens the shape is too small for the links, so the menu is larger
+ * there but keeps the same center.
+ */
 .home__header {
   @include bp.respond('tablet') {
+    --menu-overlay-shape-height: calc(var(--hero-photo-width) * 1234 / 1160);
+    --menu-overlay-width: max(var(--hero-photo-width), 14rem);
+    --menu-overlay-height: calc(var(--menu-overlay-width) * 1234 / 1160);
+    --menu-overlay-ratio: 1160 / 1234;
+    --menu-overlay-image: url('/images/oval-hero.png');
+    --menu-overlay-top: calc(
+      var(--header-height) + var(--hero-space-top) + var(--hero-photo-height) -
+        (var(--menu-overlay-shape-height) + var(--menu-overlay-height)) / 2
+    );
+    --menu-overlay-gap: min(var(--space-menu-gap), (var(--menu-overlay-height) * 0.86 - 11rem) / 4);
+
     order: -1;
   }
 }
@@ -30,5 +84,18 @@
 
   @include bp.respond('tablet') {
     width: 100%;
+  }
+}
+
+/**
+ * On high screens the hero ends with free space below the arrow. The section
+ * moves up into it, so the gap to its title does not add up. The padding
+ * stays, so a link to the section still leaves space above the title.
+ */
+.home__section--first {
+  @include bp.respond('tablet') {
+    margin-block-start: calc(
+      -1 * min(var(--hero-space) - var(--hero-photo-height), var(--space-section))
+    );
   }
 }

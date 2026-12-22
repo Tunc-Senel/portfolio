@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as bp;
+
 /**
  * Colors, fonts and font weights are taken from Figma.
  * Sizes and spacing are estimated from the design images. Fluid values grow
@@ -5,7 +7,8 @@
  * --space-section already ends at 768px: from there on it is larger than the
  * sticky header, so a link to a section never hides its title.
  * --font-size-subtitle and --font-size-name grow from 769px on instead, so
- * both lines fit next to the photo in the hero.
+ * both lines fit next to the photo in the hero. Below 353px the subtitle
+ * shrinks with the screen, so it stays on one line.
  * --space-menu-gap grows from 320px to 400px, where the oval of the mobile
  * menu reaches its full size.
  * --duration-slow is for large or soft changes: mobile menu, hero shape, logo.
@@ -35,7 +38,7 @@
   --font-size-m: 1.125rem;
   --font-size-l: 1.5rem;
 
-  --font-size-subtitle: clamp(1.5rem, 0.3539rem + 2.3845vw, 2.5rem);
+  --font-size-subtitle: clamp(min(1.5rem, 6.8vw), 0.3539rem + 2.3845vw, 2.5rem);
   --font-size-section-title: clamp(2.5rem, 2.0714rem + 2.1429vw, 4rem);
   --font-size-name: clamp(3rem, 1.2079rem + 4.769vw, 5.5rem);
 
@@ -48,4 +51,8 @@
   --radius-pill: 100px;
   --transition-hover: 0.2s ease-in;
   --duration-slow: 0.4s;
+
+  @include bp.respond('tablet') {
+    --header-height: 7rem;
+  }
 }

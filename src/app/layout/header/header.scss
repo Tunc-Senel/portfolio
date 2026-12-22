@@ -38,7 +38,6 @@
 
   @include bp.respond('tablet') {
     align-items: flex-start;
-    height: auto;
     padding-block: 1.5rem 1rem;
   }
 }

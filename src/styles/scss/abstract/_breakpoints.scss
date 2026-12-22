@@ -40,3 +40,13 @@ $breakpoints: (
     @content;
   }
 }
+
+/**
+ * Applies the given styles below the width of a breakpoint, so the breakpoint
+ * itself already gets the larger layout.
+ */
+@mixin respond-below($name) {
+  @media screen and (max-width: #{breakpoint($name) - 1px}) {
+    @content;
+  }
+}

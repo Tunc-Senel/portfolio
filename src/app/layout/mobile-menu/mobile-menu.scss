@@ -32,19 +32,21 @@
  * Without a top value it keeps its place in the flow, right below the
  * toggle. On narrow screens the oval shrinks to the space between the page
  * paddings and the spacing of the links with it, so they stay inside.
+ * The home page sets the --menu-overlay values to cover the hero photo.
  */
 .mobile-menu__overlay {
   position: absolute;
+  inset-block-start: var(--menu-overlay-top, auto);
   inset-inline: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-menu-gap);
-  width: min(22.1875rem, 100% - 2 * var(--space-page));
+  gap: var(--menu-overlay-gap, var(--space-menu-gap));
+  width: var(--menu-overlay-width, min(22.1875rem, 100% - 2 * var(--space-page)));
   margin-inline: auto;
-  aspect-ratio: 623 / 652;
-  background-image: url('/images/oval-menu.png');
+  aspect-ratio: var(--menu-overlay-ratio, 623 / 652);
+  background-image: var(--menu-overlay-image, url('/images/oval-menu.png'));
   background-size: 100% 100%;
 }
 
@@ -69,7 +71,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-menu-gap);
+  gap: var(--menu-overlay-gap, var(--space-menu-gap));
   margin: 0;
   padding: 0;
   list-style: none;
