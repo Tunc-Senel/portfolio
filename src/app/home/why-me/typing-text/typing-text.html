@@ -1,6 +1,35 @@
-<div class="typing-text">
-  <img class="typing-text__icon" src="icons/{{ line }}.png" alt="" />
-  <p class="typing-text__line">
-    <strong class="typing-text__prefix">{{ texts().prefix }}</strong> {{ texts()[line] }}
-  </p>
-</div>
+<ul class="typing-text__list" [class.typing-text__list--hidden]="isAnimated">
+  @for (line of lines; track line) {
+    <li class="typing-text__row">
+      <span class="typing-text__icons">
+        <img class="typing-text__icon" src="icons/{{ line }}.png" alt="" />
+      </span>
+      <p class="typing-text__line">
+        <strong class="typing-text__prefix">{{ texts().prefix }}</strong> {{ texts()[line] }}
+        @if (isAnimated) {
+          <span aria-hidden="true">{{ suffix }}</span>
+        }
+      </p>
+    </li>
+  }
+</ul>
+@if (isAnimated) {
+  <div class="typing-text__row" aria-hidden="true">
+    <span class="typing-text__icons">
+      @for (line of lines; track line) {
+        <img
+          class="typing-text__icon typing-text__icon--animated"
+          [class.typing-text__icon--visible]="line === currentLine() && isIconVisible()"
+          src="icons/{{ line }}.png"
+          alt=""
+        />
+      }
+    </span>
+    <p class="typing-text__line">
+      <strong class="typing-text__prefix">{{ texts().prefix }}</strong>&ngsp;<span
+        class="typing-text__typed"
+        >{{ typedText() }}<span class="typing-text__suffix">{{ typedSuffix() }}</span></span
+      ><span class="typing-text__remaining">{{ remainingText() }}</span>
+    </p>
+  </div>
+}

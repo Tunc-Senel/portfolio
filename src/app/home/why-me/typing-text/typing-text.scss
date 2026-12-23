@@ -4,7 +4,27 @@
   display: block;
 }
 
-.typing-text {
+.typing-text__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/**
+ * Only for screen readers while the effect runs. Not positioned absolutely,
+ * because the longest line reserves the width, so the text next to the effect
+ * does not move when the line changes. The padding covers the cursor and the
+ * slightly wider text while it is split into two parts.
+ */
+.typing-text__list--hidden {
+  height: 1px;
+  margin-block-end: -1px;
+  padding-inline-end: 4px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.typing-text__row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -13,16 +33,36 @@
 /**
  * The files differ slightly in size, the fixed box keeps the text in place.
  */
-.typing-text__icon {
+.typing-text__icons {
+  position: relative;
   flex-shrink: 0;
   width: 75px;
   height: 64px;
-  object-fit: contain;
 
   @include bp.respond('mobile') {
     width: 56px;
     height: 48px;
   }
+}
+
+.typing-text__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/**
+ * All icons lie on top of each other, so each one is loaded before its turn.
+ */
+.typing-text__icon--animated {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-slow) ease-in-out;
+}
+
+.typing-text__icon--visible {
+  opacity: 1;
 }
 
 /**
@@ -34,6 +74,30 @@
   line-height: 1.2;
 }
 
-.typing-text__prefix {
+.typing-text__prefix,
+.typing-text__suffix {
   color: var(--color-accent);
+}
+
+/**
+ * The cursor takes no space, so it neither moves nor breaks the text.
+ */
+.typing-text__typed::after {
+  position: absolute;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  background-color: var(--color-accent);
+  content: '';
+  animation: typing-text-blink 1s step-end infinite;
+}
+
+.typing-text__remaining {
+  visibility: hidden;
+}
+
+@keyframes typing-text-blink {
+  50% {
+    opacity: 0;
+  }
 }
