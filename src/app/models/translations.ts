@@ -12,6 +12,7 @@ export interface Translations {
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
   social: SocialTexts;
+  whyMe: WhyMeTexts;
 }
 
 export interface FooterTexts {
@@ -77,4 +78,21 @@ export interface SocialTexts {
   email: string;
   github: string;
   linkedin: string;
+}
+
+export interface WhyMeTexts {
+  title: string;
+  typing: TypingTexts;
+  paragraphs: readonly string[];
+  contactLink: string;
+}
+
+/**
+ * The prefix is the same for all lines, so it can stay while the rest changes.
+ */
+export interface TypingTexts {
+  prefix: string;
+  location: string;
+  remote: string;
+  relocate: string;
 }

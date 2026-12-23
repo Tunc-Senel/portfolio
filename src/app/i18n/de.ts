@@ -110,4 +110,18 @@ export const DE: Translations = {
     github: 'GitHub-Profil',
     linkedin: 'LinkedIn-Profil',
   },
+  whyMe: {
+    title: 'Warum ich',
+    typing: {
+      prefix: 'Ich bin',
+      location: 'in Frankfurt am Main zu Hause',
+      remote: 'offen für Remote-Arbeit',
+      relocate: 'bereit für einen Umzug',
+    },
+    paragraphs: [
+      '[PLATZHALTER: Warum begeistert dich das Programmieren?]',
+      '[PLATZHALTER: Eigenschaften wie analytisches Denken, Kreativität, Ausdauer, Teamarbeit und lösungsorientiertes Arbeiten]',
+    ],
+    contactLink: 'Lass uns reden',
+  },
 };

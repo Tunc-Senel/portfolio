@@ -1,0 +1,77 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.why-me__title {
+  line-height: 1;
+  text-align: center;
+}
+
+.why-me__columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(2rem, -2.9231rem + 7.6923vw, 4rem);
+  margin-block-start: 4rem;
+
+  @include bp.respond-below('desktop') {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-block-start: 2rem;
+  }
+}
+
+/**
+ * Keeps its width, so the typed line stays on one line. The text next to it
+ * gives way instead.
+ */
+.why-me__typing {
+  flex-shrink: 0;
+
+  @include bp.respond-below('desktop') {
+    max-width: 100%;
+  }
+}
+
+.why-me__info {
+  display: flex;
+  flex: 0 1 23.75rem;
+  flex-direction: column;
+  min-width: 0;
+
+  @include bp.respond-below('desktop') {
+    flex: none;
+    gap: 1.25rem;
+    max-width: 30rem;
+    text-align: center;
+  }
+}
+
+.why-me__text {
+  font-size: var(--font-size-m);
+  line-height: 1.2;
+
+  @include bp.respond('tablet') {
+    font-size: var(--font-size-s);
+  }
+}
+
+/**
+ * On small screens the link follows below the skills, as in home-mobile.jpg.
+ */
+.why-me__contact {
+  align-self: flex-end;
+  margin-block-start: 1.25rem;
+
+  @include bp.respond-below('desktop') {
+    align-self: center;
+    margin-block-start: 0;
+  }
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}

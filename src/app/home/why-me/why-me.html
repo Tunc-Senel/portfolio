@@ -1,0 +1,14 @@
+<section class="content" aria-labelledby="why-me-title">
+  <h2 id="why-me-title" class="why-me__title">{{ languageService.texts().whyMe.title }}</h2>
+  <div class="why-me__columns">
+    <app-typing-text class="why-me__typing" />
+    <div class="why-me__info">
+      @for (paragraph of languageService.texts().whyMe.paragraphs; track $index) {
+        <p class="why-me__text">{{ paragraph }}</p>
+      }
+      <a class="button-secondary why-me__contact" routerLink="/" fragment="contact">{{
+        languageService.texts().whyMe.contactLink
+      }}</a>
+    </div>
+  </div>
+</section>

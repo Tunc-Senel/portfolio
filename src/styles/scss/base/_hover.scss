@@ -25,12 +25,9 @@
     background-color: var(--color-light);
   }
 
-  .arrow-button:hover {
-    background-color: var(--color-light-soft);
-  }
-
+  .arrow-button:hover,
   .button-secondary:not(:disabled, [aria-disabled='true']):hover {
-    background-color: var(--color-accent-soft);
+    background-color: var(--color-light-soft);
   }
 }
 

@@ -77,25 +77,29 @@
 
 /**
  * The auto margins of .content would shrink a flex item to its content,
- * the full width keeps the sections as wide as before.
+ * the full width keeps the sections as wide as before. Only the last section
+ * has space below, so the gaps between two sections do not add up.
  */
 .home__section {
-  padding-block: var(--space-section);
+  padding-block-start: var(--space-section);
 
   @include bp.respond('tablet') {
     width: 100%;
   }
 }
 
+.home__section:last-child {
+  padding-block-end: var(--space-section);
+}
+
 /**
- * On high screens the hero ends with free space below the arrow. The section
- * moves up into it, so the gap to its title does not add up. The padding
- * stays, so a link to the section still leaves space above the title.
+ * The free space below the arrow depends on the height of the window. The
+ * section moves up by exactly this space and starts at the arrow, so only its
+ * padding sets the gap to the title, as in home-mobile.jpg.
  */
 .home__section--first {
   @include bp.respond('tablet') {
-    margin-block-start: calc(
-      -1 * min(var(--hero-space) - var(--hero-photo-height), var(--space-section))
-    );
+    margin-block-start: calc(var(--hero-photo-height) - var(--hero-space));
+    padding-block-start: 4.6875rem;
   }
 }

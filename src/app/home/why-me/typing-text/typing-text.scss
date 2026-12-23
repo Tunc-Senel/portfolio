@@ -1,0 +1,39 @@
+@use '../../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.typing-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/**
+ * The files differ slightly in size, the fixed box keeps the text in place.
+ */
+.typing-text__icon {
+  flex-shrink: 0;
+  width: 75px;
+  height: 64px;
+  object-fit: contain;
+
+  @include bp.respond('mobile') {
+    width: 56px;
+    height: 48px;
+  }
+}
+
+/**
+ * Reaches its full size at 1280px already, so laptops show it as in Figma.
+ */
+.typing-text__line {
+  font-size: clamp(1rem, 0.7083rem + 1.4583vw, 1.875rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.typing-text__prefix {
+  color: var(--color-accent);
+}

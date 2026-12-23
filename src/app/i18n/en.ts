@@ -106,4 +106,18 @@ export const EN: Translations = {
     github: 'GitHub profile',
     linkedin: 'LinkedIn profile',
   },
+  whyMe: {
+    title: 'Why me',
+    typing: {
+      prefix: 'I am',
+      location: 'located in Frankfurt am Main',
+      remote: 'open to work remote',
+      relocate: 'open to relocate',
+    },
+    paragraphs: [
+      '[PLATZHALTER: Why are you passionate about coding?]',
+      '[PLATZHALTER: Key traits like analytical thinking, creativity, persistence, collaboration and a problem-solving mindset]',
+    ],
+    contactLink: 'Let’s talk',
+  },
 };
