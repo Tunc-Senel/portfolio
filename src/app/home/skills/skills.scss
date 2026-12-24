@@ -9,20 +9,38 @@
   text-align: center;
 }
 
+.skills__columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4.875rem;
+  margin-block-start: 5.5rem;
+
+  @include bp.respond-below('desktop') {
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  @include bp.respond('tablet') {
+    gap: 2.5rem;
+    margin-block-start: 2.5rem;
+  }
+}
+
 .skills__list {
   display: flex;
   flex-wrap: wrap;
   row-gap: 3rem;
+  width: 100%;
   max-width: 22.5rem;
-  margin-block: 5.5rem 0;
-  margin-inline: auto;
+  margin: 0;
   padding: 0;
   list-style: none;
 
   @include bp.respond('tablet') {
     row-gap: 2rem;
     max-width: 18.75rem;
-    margin-block-start: 2.5rem;
   }
 }
 
@@ -62,5 +80,36 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/**
+ * The shape is slightly higher than the icons and starts above them, so both
+ * are centered to each other.
+ */
+.skills__learning {
+  flex-shrink: 0;
+  margin-block-start: -0.4375rem;
+
+  @include bp.respond-below('desktop') {
+    margin-block-start: 0;
+  }
+
+  @include bp.respond('tablet') {
+    width: 100%;
+  }
+}
+
+/**
+ * Only on small screens. On larger ones the same link is part of "Why me".
+ */
+.skills__contact {
+  display: none;
+
+  @include bp.respond('tablet') {
+    display: flex;
+    width: fit-content;
+    margin-block-start: 2.5rem;
+    margin-inline: auto;
   }
 }

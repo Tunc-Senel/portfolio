@@ -1,11 +1,17 @@
 <section class="content" aria-labelledby="skills-title">
   <h2 id="skills-title" class="skills__title">{{ languageService.texts().skills.title }}</h2>
-  <ul class="skills__list">
-    @for (skill of skills; track skill.icon) {
-      <li class="skills__item">
-        <img class="skills__icon" src="icons/{{ skill.icon }}.png" alt="" />
-        <span class="skills__name">{{ skill.name }}</span>
-      </li>
-    }
-  </ul>
+  <div class="skills__columns">
+    <ul class="skills__list">
+      @for (skill of skills; track skill.icon) {
+        <li class="skills__item">
+          <img class="skills__icon" src="icons/{{ skill.icon }}.png" alt="" />
+          <span class="skills__name">{{ skill.name }}</span>
+        </li>
+      }
+    </ul>
+    <app-currently-learning class="skills__learning" />
+  </div>
+  <a class="button-primary skills__contact" routerLink="/" fragment="contact">{{
+    languageService.texts().whyMe.contactLink
+  }}</a>
 </section>

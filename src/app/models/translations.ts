@@ -74,6 +74,8 @@ export interface NavigationTexts {
 
 export interface SkillsTexts {
   title: string;
+  learningTitle: string;
+  learningText: string;
 }
 
 /**

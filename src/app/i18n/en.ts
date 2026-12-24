@@ -103,6 +103,9 @@ export const EN: Translations = {
   },
   skills: {
     title: 'My Skills',
+    learningTitle: 'I am currently learning',
+    learningText:
+      '[PLATZHALTER: How do you improve your skills and stay abreast of new technologies?]',
   },
   social: {
     email: 'Write an email',

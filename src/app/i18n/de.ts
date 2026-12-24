@@ -107,6 +107,9 @@ export const DE: Translations = {
   },
   skills: {
     title: 'Meine Skills',
+    learningTitle: 'Das lerne ich gerade',
+    learningText:
+      '[PLATZHALTER: Wie bildest du dich weiter und bleibst bei neuen Technologien auf dem Laufenden?]',
   },
   social: {
     email: 'E-Mail schreiben',

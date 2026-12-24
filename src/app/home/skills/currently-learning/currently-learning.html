@@ -1,0 +1,12 @@
+<div class="currently-learning">
+  <h3 class="currently-learning__title">{{ languageService.texts().skills.learningTitle }}</h3>
+  <ul class="currently-learning__list">
+    @for (skill of skills; track skill.icon) {
+      <li class="currently-learning__item">
+        <img class="currently-learning__icon" src="icons/{{ skill.icon }}.png" alt="" />
+        <span class="currently-learning__name">{{ skill.name }}</span>
+      </li>
+    }
+  </ul>
+  <p class="currently-learning__text">{{ languageService.texts().skills.learningText }}</p>
+</div>

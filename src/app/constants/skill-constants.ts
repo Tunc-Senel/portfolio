@@ -14,3 +14,12 @@ export const SKILLS: readonly Skill[] = [
   { icon: 'git', name: 'Git' },
   { icon: 'scrum', name: 'Scrum' },
 ];
+
+/**
+ * Skills of the "currently learning" part in display order.
+ */
+export const LEARNING_SKILLS: readonly Skill[] = [
+  { icon: 'python', name: 'Python' },
+  { icon: 'postgresql', name: 'PostgreSQL' },
+  { icon: 'django', name: 'Django' },
+];
