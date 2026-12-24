@@ -1,0 +1,66 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.skills__title {
+  line-height: 1;
+  text-align: center;
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 3rem;
+  max-width: 22.5rem;
+  margin-block: 5.5rem 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+
+  @include bp.respond('tablet') {
+    row-gap: 2rem;
+    max-width: 18.75rem;
+    margin-block-start: 2.5rem;
+  }
+}
+
+/**
+ * A third of the list per item, so there are always three in a row.
+ */
+.skills__item {
+  position: relative;
+  display: flex;
+  flex: 0 0 calc(100% / 3);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skills__icon {
+  height: 60px;
+
+  @include bp.respond('tablet') {
+    height: 45px;
+  }
+}
+
+/**
+ * Small screens only show the icons, as in home-mobile.jpg. The name stays
+ * available for screen readers there.
+ */
+.skills__name {
+  color: var(--color-accent);
+  font-size: var(--font-size-m);
+  line-height: 1;
+
+  @include bp.respond('tablet') {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -11,6 +11,7 @@ export interface Translations {
   mobileMenu: MobileMenuTexts;
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
+  skills: SkillsTexts;
   social: SocialTexts;
   whyMe: WhyMeTexts;
 }
@@ -69,6 +70,10 @@ export interface NavigationTexts {
   skills: string;
   projects: string;
   contact: string;
+}
+
+export interface SkillsTexts {
+  title: string;
 }
 
 /**

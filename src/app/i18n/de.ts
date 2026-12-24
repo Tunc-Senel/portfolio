@@ -105,6 +105,9 @@ export const DE: Translations = {
       },
     ],
   },
+  skills: {
+    title: 'Meine Skills',
+  },
   social: {
     email: 'E-Mail schreiben',
     github: 'GitHub-Profil',

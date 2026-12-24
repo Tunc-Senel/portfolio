@@ -3,10 +3,11 @@ import { Component, inject } from '@angular/core';
 import { Header } from '../layout/header/header';
 import { LanguageService } from '../services/language.service';
 import { Hero } from './hero/hero';
+import { Skills } from './skills/skills';
 import { WhyMe } from './why-me/why-me';
 
 @Component({
-  imports: [Header, Hero, WhyMe],
+  imports: [Header, Hero, Skills, WhyMe],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
