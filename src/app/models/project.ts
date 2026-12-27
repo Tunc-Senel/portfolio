@@ -35,4 +35,12 @@ export interface OngoingProject {
   textKey: OngoingProjectKey;
 }
 
+/**
+ * One text block of the details, already in the current language.
+ */
+export interface ProjectSection {
+  heading: string;
+  text: string;
+}
+
 export type Project = FinishedProject | OngoingProject;

@@ -17,9 +17,6 @@
     [class.projects__panel--last]="selectedIndex() === projects.length - 1"
     [attr.aria-labelledby]="'project-tab-' + selectedProject().textKey"
   >
-    <article class="content">
-      <h3 class="projects__name">{{ selectedProject().name }}</h3>
-      <p>{{ languageService.texts().projects.details[selectedProject().textKey].about }}</p>
-    </article>
+    <app-project-details class="content" [project]="selectedProject()" />
   </div>
 </section>

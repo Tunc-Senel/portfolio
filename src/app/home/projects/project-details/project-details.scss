@@ -1,0 +1,142 @@
+@use '../../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.project-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 3.625rem;
+  font-size: var(--font-size-m);
+  line-height: 1.22;
+
+  @include bp.respond-below('desktop') {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.project-details__info {
+  display: flex;
+  flex: 0 1 41rem;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-inline-start: 0.875rem;
+
+  @include bp.respond-below('desktop') {
+    flex-basis: auto;
+    width: 100%;
+    padding-inline-start: 0;
+  }
+}
+
+/**
+ * On large screens the tab already shows the name and the icons show the
+ * technologies. Both stay available for screen readers there, which also
+ * covers the technologies without an icon.
+ */
+.project-details__name,
+.project-details__technologies {
+  @include bp.respond-above('tablet') {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.project-details__name {
+  color: var(--color-accent);
+}
+
+.project-details__section {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.3125rem;
+}
+
+.project-details__bullet {
+  flex-shrink: 0;
+  width: 29px;
+}
+
+/**
+ * min-width 0 lets long words wrap instead of widening the text.
+ */
+.project-details__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.project-details__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.75rem;
+}
+
+.project-details__heading {
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1;
+}
+
+/**
+ * Shrinks with the screen, but keeps the size from home.jpg from 1440px on.
+ */
+.project-details__media {
+  display: flex;
+  flex: 0 1 28.3125rem;
+  flex-direction: column;
+  align-items: center;
+
+  @include bp.respond-below('desktop') {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 28.3125rem;
+  }
+}
+
+.project-details__icons {
+  display: flex;
+  gap: 1.875rem;
+  margin-block-start: 0.8125rem;
+}
+
+.project-details__icon {
+  height: 36px;
+}
+
+.project-details__preview {
+  width: 100%;
+  margin-block-start: 1rem;
+  border-radius: 30px;
+  aspect-ratio: 453 / 312;
+  object-fit: cover;
+}
+
+/**
+ * Takes the place of the image until the project is online.
+ */
+.project-details__preview--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-light);
+  color: var(--color-accent);
+  font-size: 1.75rem;
+}
+
+.project-details__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  margin-block-start: 2.125rem;
+}

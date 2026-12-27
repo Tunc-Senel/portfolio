@@ -3,10 +3,11 @@ import { Component, computed, inject, Signal, signal, WritableSignal } from '@an
 import { PROJECTS } from '../../constants/project-constants';
 import { Project } from '../../models/project';
 import { LanguageService } from '../../services/language.service';
+import { ProjectDetails } from './project-details/project-details';
 import { ProjectTabs } from './project-tabs/project-tabs';
 
 @Component({
-  imports: [ProjectTabs],
+  imports: [ProjectDetails, ProjectTabs],
   selector: 'app-projects',
   styleUrl: './projects.scss',
   templateUrl: './projects.html',

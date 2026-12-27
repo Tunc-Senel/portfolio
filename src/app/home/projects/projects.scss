@@ -24,7 +24,7 @@
 }
 
 .projects__panel {
-  padding-block: 2.25rem 1.75rem;
+  padding-block: 2.5rem 1.75rem;
   background-color: var(--color-accent-faint);
 
   @include bp.respond('tablet') {
@@ -46,12 +46,6 @@
 .projects__panel--last {
   @include bp.respond('tablet') {
     border-start-end-radius: 0;
-  }
-}
-
-.projects__name {
-  @include bp.respond('tablet') {
-    color: var(--color-accent);
   }
 }
 

@@ -1,0 +1,67 @@
+@let current = project();
+<article class="project-details">
+  <div class="project-details__info">
+    <h3 class="project-details__name">{{ current.name }}</h3>
+    @for (section of sections(); track section.heading) {
+      <section class="project-details__section">
+        <img class="project-details__bullet" src="ui-icons/bullet.png" alt="" />
+        <div class="project-details__body">
+          <div class="project-details__header">
+            <h4 class="project-details__heading">{{ section.heading }}</h4>
+            @if ($first && current.kind !== 'ongoing') {
+              <p class="project-details__duration">
+                {{ texts().duration }}: {{ texts().details[current.textKey].duration }}
+              </p>
+            }
+          </div>
+          <p>{{ section.text }}</p>
+        </div>
+      </section>
+    }
+  </div>
+  <div class="project-details__media">
+    <p>
+      {{ texts().technologies
+      }}<span class="project-details__technologies">: {{ technologyNames() }}</span>
+    </p>
+    <div class="project-details__icons">
+      @for (technology of current.technologies; track technology.name) {
+        @if (technology.icon) {
+          <img class="project-details__icon" src="ui-icons/{{ technology.icon }}.png" alt="" />
+        }
+      }
+    </div>
+    @if (current.kind === 'ongoing') {
+      <p class="project-details__preview project-details__preview--empty">
+        {{ texts().comingSoon }}
+      </p>
+    } @else {
+      <img
+        class="project-details__preview"
+        [src]="current.image"
+        [alt]="texts().details[current.textKey].imageAlt"
+      />
+    }
+    <div class="project-details__links">
+      @if (current.kind === 'ongoing') {
+        <button type="button" class="button-primary" disabled>{{ texts().liveTest }}</button>
+        <button type="button" class="button-secondary" disabled>{{ texts().github }}</button>
+      } @else {
+        <a
+          class="button-primary"
+          rel="noopener noreferrer"
+          target="_blank"
+          [href]="current.liveUrl"
+          >{{ texts().liveTest }}</a
+        >
+        <a
+          class="button-secondary"
+          rel="noopener noreferrer"
+          target="_blank"
+          [href]="current.githubUrl"
+          >{{ texts().github }}</a
+        >
+      }
+    </div>
+  </div>
+</article>
