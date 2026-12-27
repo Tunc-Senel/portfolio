@@ -105,6 +105,47 @@ export const DE: Translations = {
       },
     ],
   },
+  projects: {
+    title: 'Meine Projekte',
+    tabLabel: 'Projekt',
+    technologies: 'Technologien',
+    duration: 'Dauer',
+    headings: {
+      about: 'Über das Projekt',
+      workProcess: 'Wie ich meine Arbeit organisiert habe',
+      learnings: 'Was ich gelernt habe',
+      groupWork: 'Meine Erfahrung mit der Gruppenarbeit',
+    },
+    details: {
+      elPolloLoco: {
+        duration: '[PLATZHALTER: Dauer El Pollo Loco]',
+        imageAlt: 'Spielszene aus El Pollo Loco: Pepe läuft in der Wüste auf mehrere Hühner zu',
+        about: '[PLATZHALTER: Text Über das Projekt El Pollo Loco]',
+        workProcess: '[PLATZHALTER: Text Arbeitsweise El Pollo Loco]',
+        experience: '[PLATZHALTER: Text Was ich gelernt habe El Pollo Loco]',
+      },
+      join: {
+        duration: '[PLATZHALTER: Dauer Join]',
+        imageAlt: 'Board von Join mit den Spalten To Do, In Progress, Await Feedback und Done',
+        about: '[PLATZHALTER: Text Über das Projekt Join]',
+        workProcess: '[PLATZHALTER: Text Arbeitsweise Join]',
+        experience: '[PLATZHALTER: Text Gruppenarbeit Join]',
+      },
+      pollApp: {
+        duration: '[PLATZHALTER: Dauer Poll-App]',
+        imageAlt: 'Startseite der Poll-App mit bald endenden Umfragen',
+        about: '[PLATZHALTER: Text Über das Projekt Poll-App]',
+        workProcess: '[PLATZHALTER: Text Arbeitsweise Poll-App]',
+        experience: '[PLATZHALTER: Text Was ich gelernt habe Poll-App]',
+      },
+      codeACuisine: {
+        about: '[PLATZHALTER: Text Über das Projekt Code a Cuisine]',
+      },
+    },
+    liveTest: 'Live-Test',
+    github: 'GitHub',
+    comingSoon: 'Demnächst verfügbar',
+  },
   skills: {
     title: 'Meine Skills',
     learningTitle: 'Das lerne ich gerade',

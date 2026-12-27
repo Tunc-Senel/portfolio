@@ -1,3 +1,5 @@
+import { FinishedProjectKey, OngoingProjectKey } from './project';
+
 /**
  * All texts of the page. Both language files implement this interface,
  * so a missing text stops the build instead of showing up as a gap.
@@ -11,6 +13,7 @@ export interface Translations {
   mobileMenu: MobileMenuTexts;
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
+  projects: ProjectsTexts;
   skills: SkillsTexts;
   social: SocialTexts;
   whyMe: WhyMeTexts;
@@ -70,6 +73,51 @@ export interface NavigationTexts {
   skills: string;
   projects: string;
   contact: string;
+}
+
+/**
+ * The tab label names the tabs on small screens, where only the number and
+ * this word fit.
+ */
+export interface ProjectsTexts {
+  title: string;
+  tabLabel: string;
+  technologies: string;
+  duration: string;
+  headings: ProjectHeadings;
+  details: ProjectDetailsTexts;
+  liveTest: string;
+  github: string;
+  comingSoon: string;
+}
+
+export interface ProjectHeadings {
+  about: string;
+  workProcess: string;
+  learnings: string;
+  groupWork: string;
+}
+
+/**
+ * Forces the matching texts for every project, depending on its state.
+ */
+export type ProjectDetailsTexts = Record<FinishedProjectKey, FinishedProjectTexts> &
+  Record<OngoingProjectKey, OngoingProjectTexts>;
+
+/**
+ * The experience is about learnings in a solo project and about teamwork in
+ * a group project.
+ */
+export interface FinishedProjectTexts {
+  duration: string;
+  imageAlt: string;
+  about: string;
+  workProcess: string;
+  experience: string;
+}
+
+export interface OngoingProjectTexts {
+  about: string;
 }
 
 export interface SkillsTexts {

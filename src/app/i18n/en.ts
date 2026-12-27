@@ -101,6 +101,48 @@ export const EN: Translations = {
       },
     ],
   },
+  projects: {
+    title: 'My Projects',
+    tabLabel: 'Project',
+    technologies: 'Technologies',
+    duration: 'Duration',
+    headings: {
+      about: 'About the project',
+      workProcess: 'How I have organised my work',
+      learnings: 'What I have learnt',
+      groupWork: 'My group work experience',
+    },
+    details: {
+      elPolloLoco: {
+        duration: '[PLATZHALTER: Duration El Pollo Loco]',
+        imageAlt:
+          'Game scene from El Pollo Loco: Pepe walks towards several chickens in the desert',
+        about: '[PLATZHALTER: Text About the project El Pollo Loco]',
+        workProcess: '[PLATZHALTER: Text How I have organised my work El Pollo Loco]',
+        experience: '[PLATZHALTER: Text What I have learnt El Pollo Loco]',
+      },
+      join: {
+        duration: '[PLATZHALTER: Duration Join]',
+        imageAlt: 'Join board with the columns To Do, In Progress, Await Feedback and Done',
+        about: '[PLATZHALTER: Text About the project Join]',
+        workProcess: '[PLATZHALTER: Text How I have organised my work Join]',
+        experience: '[PLATZHALTER: Text My group work experience Join]',
+      },
+      pollApp: {
+        duration: '[PLATZHALTER: Duration Poll-App]',
+        imageAlt: 'Home page of the Poll App with surveys that end soon',
+        about: '[PLATZHALTER: Text About the project Poll-App]',
+        workProcess: '[PLATZHALTER: Text How I have organised my work Poll-App]',
+        experience: '[PLATZHALTER: Text What I have learnt Poll-App]',
+      },
+      codeACuisine: {
+        about: '[PLATZHALTER: Text About the project Code a Cuisine]',
+      },
+    },
+    liveTest: 'Live Test',
+    github: 'GitHub',
+    comingSoon: 'Coming soon',
+  },
   skills: {
     title: 'My Skills',
     learningTitle: 'I am currently learning',
