@@ -1,0 +1,25 @@
+<section aria-labelledby="projects-title">
+  <h2 id="projects-title" class="content projects__title">
+    {{ languageService.texts().projects.title }}
+  </h2>
+  <app-project-tabs
+    class="content projects__tabs"
+    [projects]="projects"
+    [selectedIndex]="selectedIndex()"
+    (selected)="selectedIndex.set($event)"
+  />
+  <div
+    id="project-panel"
+    class="projects__panel"
+    role="tabpanel"
+    tabindex="0"
+    [class.projects__panel--first]="selectedIndex() === 0"
+    [class.projects__panel--last]="selectedIndex() === projects.length - 1"
+    [attr.aria-labelledby]="'project-tab-' + selectedProject().textKey"
+  >
+    <article class="content">
+      <h3 class="projects__name">{{ selectedProject().name }}</h3>
+      <p>{{ languageService.texts().projects.details[selectedProject().textKey].about }}</p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.projects__title {
+  line-height: 1;
+  text-align: center;
+}
+
+/**
+ * On small screens the card spans the full width, so the tabs start at the
+ * edge of the screen too.
+ */
+.projects__tabs {
+  display: block;
+  margin-block-start: 5.25rem;
+
+  @include bp.respond('tablet') {
+    margin-block-start: 2.25rem;
+    padding-inline: 0;
+  }
+}
+
+.projects__panel {
+  padding-block: 2.25rem 1.75rem;
+  background-color: var(--color-accent-faint);
+
+  @include bp.respond('tablet') {
+    padding-block: 1.75rem 2.25rem;
+    border-radius: 30px;
+  }
+}
+
+/**
+ * The first and the last tab sit in a corner of the card, so the card needs a
+ * straight edge there to look like one shape with the selected tab.
+ */
+.projects__panel--first {
+  @include bp.respond('tablet') {
+    border-start-start-radius: 0;
+  }
+}
+
+.projects__panel--last {
+  @include bp.respond('tablet') {
+    border-start-end-radius: 0;
+  }
+}
+
+.projects__name {
+  @include bp.respond('tablet') {
+    color: var(--color-accent);
+  }
+}
+
+.projects__panel:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: -4px;
+}

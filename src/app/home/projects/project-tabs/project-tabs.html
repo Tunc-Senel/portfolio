@@ -1,0 +1,24 @@
+<div
+  class="project-tabs"
+  role="tablist"
+  aria-labelledby="projects-title"
+  (keydown)="onKeydown($event)"
+>
+  @for (project of projects(); track project.textKey) {
+    <button
+      #tab
+      type="button"
+      class="project-tabs__tab"
+      role="tab"
+      aria-controls="project-panel"
+      [id]="'project-tab-' + project.textKey"
+      [attr.aria-selected]="$index === selectedIndex()"
+      [tabindex]="$index === selectedIndex() ? 0 : -1"
+      (click)="selected.emit($index)"
+    >
+      {{ $index + 1 }}.
+      <span class="project-tabs__name">{{ project.name }}</span>
+      <span class="project-tabs__label">{{ languageService.texts().projects.tabLabel }}</span>
+    </button>
+  }
+</div>
