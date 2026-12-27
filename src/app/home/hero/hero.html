@@ -11,7 +11,7 @@
         fragment="why-me"
         [attr.aria-label]="languageService.texts().hero.scrollDown"
       >
-        <img class="arrow-button__icon" src="icons/arrow-down.png" alt="" />
+        <img class="arrow-button__icon" src="ui-icons/arrow-down.png" alt="" />
       </a>
       <ul class="hero__social-list">
         @for (link of socialLinks; track link.icon) {
@@ -23,10 +23,10 @@
               [attr.rel]="link.isExternal ? 'noopener noreferrer' : null"
               [attr.target]="link.isExternal ? '_blank' : null"
             >
-              <img class="hero__social-icon" src="icons/{{ link.icon }}.png" alt="" />
+              <img class="hero__social-icon" src="ui-icons/{{ link.icon }}.png" alt="" />
               <img
                 class="hero__social-icon hero__social-icon--hover"
-                src="icons/{{ link.icon }}-hover.png"
+                src="ui-icons/{{ link.icon }}-hover.png"
                 alt=""
               />
             </a>

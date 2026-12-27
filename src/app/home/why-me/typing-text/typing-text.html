@@ -2,7 +2,7 @@
   @for (line of lines; track line) {
     <li class="typing-text__row">
       <span class="typing-text__icons">
-        <img class="typing-text__icon" src="icons/{{ line }}.png" alt="" />
+        <img class="typing-text__icon" src="ui-icons/{{ line }}.png" alt="" />
       </span>
       <p class="typing-text__line">
         <strong class="typing-text__prefix">{{ texts().prefix }}</strong> {{ texts()[line] }}
@@ -20,7 +20,7 @@
         <img
           class="typing-text__icon typing-text__icon--animated"
           [class.typing-text__icon--visible]="line === currentLine() && isIconVisible()"
-          src="icons/{{ line }}.png"
+          src="ui-icons/{{ line }}.png"
           alt=""
         />
       }

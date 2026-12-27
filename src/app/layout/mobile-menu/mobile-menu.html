@@ -8,11 +8,15 @@
   (click)="toggle()"
 >
   @if (isOpen()) {
-    <img class="mobile-menu__icon" src="icons/close.png" alt="" />
-    <img class="mobile-menu__icon mobile-menu__icon--hover" src="icons/close-hover.png" alt="" />
+    <img class="mobile-menu__icon" src="ui-icons/close.png" alt="" />
+    <img class="mobile-menu__icon mobile-menu__icon--hover" src="ui-icons/close-hover.png" alt="" />
   } @else {
-    <img class="mobile-menu__icon" src="icons/burger.png" alt="" />
-    <img class="mobile-menu__icon mobile-menu__icon--hover" src="icons/burger-hover.png" alt="" />
+    <img class="mobile-menu__icon" src="ui-icons/burger.png" alt="" />
+    <img
+      class="mobile-menu__icon mobile-menu__icon--hover"
+      src="ui-icons/burger-hover.png"
+      alt=""
+    />
   }
 </button>
 @if (isOpen()) {
