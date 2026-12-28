@@ -1,4 +1,5 @@
 import { FinishedProjectKey, OngoingProjectKey } from './project';
+import { ReferenceKey } from './reference';
 
 /**
  * All texts of the page. Both language files implement this interface,
@@ -14,6 +15,7 @@ export interface Translations {
   navigation: NavigationTexts;
   privacyPolicy: LegalTexts;
   projects: ProjectsTexts;
+  references: ReferencesTexts;
   skills: SkillsTexts;
   social: SocialTexts;
   whyMe: WhyMeTexts;
@@ -118,6 +120,18 @@ export interface FinishedProjectTexts {
 
 export interface OngoingProjectTexts {
   about: string;
+}
+
+/**
+ * The question and the subtitle form one heading, but look different on small
+ * screens. The quotes have no quotation marks, the page adds them.
+ */
+export interface ReferencesTexts {
+  question: string;
+  subtitle: string;
+  project: string;
+  profileLink: string;
+  quotes: Record<ReferenceKey, string>;
 }
 
 export interface SkillsTexts {

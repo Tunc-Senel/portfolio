@@ -143,6 +143,17 @@ export const EN: Translations = {
     github: 'GitHub',
     comingSoon: 'Coming soon',
   },
+  references: {
+    question: 'Need a teamplayer?',
+    subtitle: 'Here’s what my colleagues say about me',
+    project: 'Project',
+    profileLink: 'LinkedIn Profile',
+    quotes: {
+      first: '[PLATZHALTER: Quote reference 1]',
+      second: '[PLATZHALTER: Quote reference 2]',
+      third: '[PLATZHALTER: Quote reference 3]',
+    },
+  },
   skills: {
     title: 'My Skills',
     learningTitle: 'I am currently learning',

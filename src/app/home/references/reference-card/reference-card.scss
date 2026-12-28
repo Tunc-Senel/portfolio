@@ -1,0 +1,89 @@
+@use '../../../../styles/scss/abstract/breakpoints' as bp;
+@use '../../../../styles/scss/abstract/shape';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/**
+ * The aspect ratio is only a minimum: with a long quote the shape grows with
+ * the text instead of letting it run over the edge.
+ */
+.reference-card {
+  @include shape.shape('/images/oval-reference.png', '/images/oval-reference-hover.png');
+
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 22% 19%;
+  padding-inline: 13%;
+  aspect-ratio: 802 / 800;
+  overflow-wrap: anywhere;
+  text-align: center;
+
+  @include bp.respond-below('desktop') {
+    align-items: flex-start;
+    padding-block: 17% 15%;
+    padding-inline: 17% 10%;
+    text-align: start;
+  }
+}
+
+.reference-card__name {
+  font-size: 1.625rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+
+  @include bp.respond('tablet') {
+    font-size: var(--font-size-l);
+  }
+}
+
+.reference-card__project {
+  margin-block-start: 0.375rem;
+  font-size: var(--font-size-m);
+}
+
+.reference-card__project-name {
+  color: var(--color-accent);
+
+  @include bp.respond('tablet') {
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+.reference-card__quote {
+  margin-block: 1rem;
+  font-size: clamp(1rem, 0.6923rem + 0.4808vw, 1.125rem);
+  line-height: 1.22;
+}
+
+/**
+ * The auto margin keeps the links of all cards at the same height.
+ */
+.reference-card__link {
+  margin-block-start: auto;
+  color: var(--color-accent);
+  font-size: var(--font-size-s);
+  transition: color var(--transition-hover);
+}
+
+.reference-card__link:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .reference-card__link:hover {
+    color: var(--color-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-card__link {
+    transition: none;
+  }
+}

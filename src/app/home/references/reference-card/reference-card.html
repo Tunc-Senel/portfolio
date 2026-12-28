@@ -1,0 +1,18 @@
+<article class="reference-card">
+  <h3 class="reference-card__name">{{ reference().name }}</h3>
+  <p class="reference-card__project">
+    {{ texts().project }}
+    <span class="reference-card__project-name">{{ reference().project }}</span>
+  </p>
+  <p class="reference-card__quote">
+    <q>{{ texts().quotes[reference().textKey] }}</q>
+  </p>
+  <a
+    class="reference-card__link"
+    rel="noopener noreferrer"
+    target="_blank"
+    [attr.aria-label]="texts().profileLink + ': ' + reference().name"
+    [href]="reference().linkedinUrl"
+    >{{ texts().profileLink }}</a
+  >
+</article>

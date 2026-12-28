@@ -1,0 +1,13 @@
+<section aria-labelledby="references-title">
+  <h2 id="references-title" class="content references__title">
+    {{ texts().question }}
+    <span class="references__subtitle">{{ texts().subtitle }}</span>
+  </h2>
+  <ul class="content references__list">
+    @for (reference of references; track reference.textKey) {
+      <li class="references__item">
+        <app-reference-card [reference]="reference" />
+      </li>
+    }
+  </ul>
+</section>

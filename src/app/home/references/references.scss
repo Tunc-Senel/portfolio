@@ -1,0 +1,55 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+/**
+ * On large screens one line in the base font. On small screens the question
+ * uses the display font like the other section titles, as in home-mobile.jpg.
+ */
+.references__title {
+  font-family: var(--font-base);
+  font-size: 2rem;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+
+  @include bp.respond('tablet') {
+    font-family: var(--font-display);
+    text-align: start;
+  }
+}
+
+.references__subtitle {
+  @include bp.respond('tablet') {
+    display: block;
+    margin-block-start: 0.75rem;
+    color: var(--color-light);
+    font-family: var(--font-base);
+    font-size: var(--font-size-m);
+  }
+}
+
+.references__list {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6875rem;
+  margin-block: 3.75rem 0;
+  list-style: none;
+
+  @include bp.respond-below('desktop') {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-block-start: 2.5rem;
+  }
+}
+
+.references__item {
+  flex: 0 1 25rem;
+  min-width: 0;
+
+  @include bp.respond-below('desktop') {
+    flex-basis: 18.25rem;
+  }
+}

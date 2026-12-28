@@ -88,6 +88,15 @@
   }
 }
 
+/**
+ * Closer to the project card than the other sections, as in home.jpg.
+ */
+.home__section--references {
+  @include bp.respond-above('tablet') {
+    padding-block-start: 5rem;
+  }
+}
+
 .home__section:last-child {
   padding-block-end: var(--space-section);
 }

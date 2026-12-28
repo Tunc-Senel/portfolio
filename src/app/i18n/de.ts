@@ -146,6 +146,17 @@ export const DE: Translations = {
     github: 'GitHub',
     comingSoon: 'Demnächst verfügbar',
   },
+  references: {
+    question: 'Teamplayer gesucht?',
+    subtitle: 'Das sagen meine Kolleg:innen über mich',
+    project: 'Projekt',
+    profileLink: 'LinkedIn-Profil',
+    quotes: {
+      first: '[PLATZHALTER: Zitat Referenz 1]',
+      second: '[PLATZHALTER: Zitat Referenz 2]',
+      third: '[PLATZHALTER: Zitat Referenz 3]',
+    },
+  },
   skills: {
     title: 'Meine Skills',
     learningTitle: 'Das lerne ich gerade',
