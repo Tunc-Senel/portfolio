@@ -1,0 +1,48 @@
+/**
+ * Organic shape behind the content of an element. On hover the second image
+ * fades in while the first one fades out, because the outlines differ.
+ * A hover image with a transparent edge needs a negative inset. The edge must
+ * not react to the mouse, so the shapes ignore pointer events.
+ */
+@mixin shape($image, $hover-image, $hover-inset: 0) {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    background-size: 100% 100%;
+    content: '';
+    pointer-events: none;
+    transition: opacity var(--duration-slow) ease-in-out;
+  }
+
+  &::before {
+    inset: 0;
+    background-image: url('#{$image}');
+  }
+
+  &::after {
+    inset: $hover-inset;
+    background-image: url('#{$hover-image}');
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 0;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+}

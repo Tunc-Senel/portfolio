@@ -1,53 +1,16 @@
 @use '../../../../styles/scss/abstract/breakpoints' as bp;
+@use '../../../../styles/scss/abstract/shape';
 
 /**
- * Organic shape behind the content of an element. On hover the second image
- * fades in while the first one fades out, because the outlines differ.
  * The hover image is rotated and has a transparent edge, the negative inset
- * makes its shape as large as the normal one. The edge must not react to the
- * mouse, so it ignores pointer events.
+ * makes its shape as large as the normal one.
  */
-@mixin shape {
-  position: relative;
-  isolation: isolate;
-
-  &::before,
-  &::after {
-    position: absolute;
-    z-index: -1;
-    background-size: 100% 100%;
-    content: '';
-    pointer-events: none;
-    transition: opacity var(--duration-slow) ease-in-out;
-  }
-
-  &::before {
-    inset: 0;
-    background-image: url('/images/oval-learning.png');
-  }
-
-  &::after {
-    inset: -11.2%;
-    background-image: url('/images/oval-learning-hover.png');
-    opacity: 0;
-  }
-
-  @media (hover: hover) {
-    &:hover::before {
-      opacity: 0;
-    }
-
-    &:hover::after {
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::before,
-    &::after {
-      transition: none;
-    }
-  }
+@mixin learning-shape {
+  @include shape.shape(
+    '/images/oval-learning.png',
+    '/images/oval-learning-hover.png',
+    $hover-inset: -11.2%
+  );
 }
 
 :host {
@@ -67,7 +30,7 @@
   gap: 1.25rem;
 
   @include bp.respond-above('tablet') {
-    @include shape;
+    @include learning-shape;
 
     width: 380px;
     height: 380px;
@@ -103,7 +66,7 @@
   list-style: none;
 
   @include bp.respond('tablet') {
-    @include shape;
+    @include learning-shape;
 
     flex-wrap: wrap;
     align-content: center;
