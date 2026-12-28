@@ -31,6 +31,12 @@
   }
 }
 
+/**
+ * Below desktop the list is a carousel: it scrolls sideways and always stops
+ * at the start of a card. Swiping, the arrow keys and the tab key work without
+ * a script, because every card contains a link that can get the focus.
+ * overscroll-behavior stops a swipe at the end from leaving the page.
+ */
 .references__list {
   display: flex;
   justify-content: space-between;
@@ -39,17 +45,29 @@
   list-style: none;
 
   @include bp.respond-below('desktop') {
-    flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
     margin-block-start: 2.5rem;
+    padding-block-end: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--space-page);
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--color-accent) transparent;
+    scrollbar-width: thin;
   }
 }
 
+/**
+ * In the carousel the card stays narrower than the screen, so the edge of the
+ * next one shows that there is more.
+ */
 .references__item {
   flex: 0 1 25rem;
   min-width: 0;
 
   @include bp.respond-below('desktop') {
-    flex-basis: 18.25rem;
+    flex: 0 0 min(18.25rem, 84vw);
+    scroll-snap-align: start;
   }
 }
