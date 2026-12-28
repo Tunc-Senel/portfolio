@@ -14,16 +14,21 @@
               </p>
             }
           </div>
-          <p>{{ section.text }}</p>
+          <p class="project-details__text">{{ section.text }}</p>
         </div>
       </section>
     }
   </div>
   <div class="project-details__media">
-    <p>
+    <p class="project-details__facts">
       {{ texts().technologies
       }}<span class="project-details__technologies">: {{ technologyNames() }}</span>
     </p>
+    @if (current.kind !== 'ongoing') {
+      <p class="project-details__facts project-details__facts--mobile">
+        {{ texts().duration }}: {{ texts().details[current.textKey].duration }}
+      </p>
+    }
     <div class="project-details__icons">
       @for (technology of current.technologies; track technology.name) {
         @if (technology.icon) {

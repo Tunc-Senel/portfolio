@@ -4,6 +4,11 @@
   display: block;
 }
 
+/**
+ * On small screens the order follows home-mobile.jpg: name, facts, preview,
+ * texts, links. The two columns give up their boxes there (display: contents),
+ * so their children can be sorted together with order.
+ */
 .project-details {
   display: flex;
   justify-content: space-between;
@@ -15,6 +20,12 @@
     flex-direction: column;
     align-items: center;
     gap: 2.5rem;
+  }
+
+  @include bp.respond('tablet') {
+    align-items: stretch;
+    gap: 0;
+    font-size: var(--font-size-s);
   }
 }
 
@@ -29,6 +40,10 @@
     flex-basis: auto;
     width: 100%;
     padding-inline-start: 0;
+  }
+
+  @include bp.respond('tablet') {
+    display: contents;
   }
 }
 
@@ -51,12 +66,28 @@
 
 .project-details__name {
   color: var(--color-accent);
+
+  @include bp.respond('tablet') {
+    margin-block-end: 0.5rem;
+  }
 }
 
+/**
+ * On small screens the text wraps below the bullet and the heading, so it can
+ * use the full width of the card.
+ */
 .project-details__section {
   display: flex;
   align-items: flex-start;
   gap: 1.3125rem;
+
+  @include bp.respond('tablet') {
+    flex-wrap: wrap;
+    align-items: center;
+    order: 2;
+    gap: 0.75rem 0.5rem;
+    margin-block-start: 1.75rem;
+  }
 }
 
 .project-details__bullet {
@@ -72,6 +103,10 @@
   flex-direction: column;
   gap: 0.875rem;
   min-width: 0;
+
+  @include bp.respond('tablet') {
+    display: contents;
+  }
 }
 
 .project-details__header {
@@ -79,12 +114,37 @@
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 1.75rem;
+
+  @include bp.respond('tablet') {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 .project-details__heading {
   font-size: 1.75rem;
   font-weight: var(--font-weight-regular);
   line-height: 1.1;
+
+  @include bp.respond('tablet') {
+    color: var(--color-accent);
+    font-size: var(--font-size-m);
+  }
+}
+
+/**
+ * On small screens the duration is part of the facts below the name instead.
+ */
+.project-details__duration {
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}
+
+.project-details__text {
+  @include bp.respond('tablet') {
+    width: 100%;
+  }
 }
 
 /**
@@ -101,12 +161,33 @@
     width: 100%;
     max-width: 28.3125rem;
   }
+
+  @include bp.respond('tablet') {
+    display: contents;
+  }
+}
+
+.project-details__facts {
+  @include bp.respond('tablet') {
+    order: 1;
+    line-height: 1.375;
+  }
+}
+
+.project-details__facts--mobile {
+  @include bp.respond-above('tablet') {
+    display: none;
+  }
 }
 
 .project-details__icons {
   display: flex;
   gap: 1.875rem;
   margin-block-start: 0.8125rem;
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
 }
 
 .project-details__icon {
@@ -119,6 +200,15 @@
   border-radius: 30px;
   aspect-ratio: 453 / 312;
   object-fit: cover;
+
+  @include bp.respond('tablet') {
+    order: 1;
+    align-self: center;
+    width: 79%;
+    max-width: 28.3125rem;
+    margin-block-start: 1.25rem;
+    aspect-ratio: 269 / 167;
+  }
 }
 
 /**
@@ -139,4 +229,10 @@
   justify-content: center;
   gap: 1rem 2.5rem;
   margin-block-start: 2.125rem;
+
+  @include bp.respond('tablet') {
+    order: 2;
+    column-gap: 1rem;
+    margin-block-start: 2.75rem;
+  }
 }
