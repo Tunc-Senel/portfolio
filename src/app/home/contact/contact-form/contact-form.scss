@@ -1,6 +1,7 @@
 @use '../../../../styles/scss/abstract/breakpoints' as bp;
 
 :host {
+  position: relative;
   display: block;
 }
 
@@ -151,6 +152,37 @@
     align-self: flex-end;
     margin-block-start: 0;
   }
+}
+
+/**
+ * Lies in the free space below the form, so nothing moves when it appears.
+ * It gets the focus after sending, because the button is disabled then. As it
+ * is not interactive, it shows no outline.
+ * On small screens the arrow follows below. There the box always has the
+ * height of two lines with the text at the bottom, so the distance to the
+ * arrow is the same for one and two lines.
+ */
+.contact-form__status {
+  position: absolute;
+  inset-block-start: calc(100% + 0.75rem);
+  inset-inline: 0;
+  outline: none;
+  color: var(--color-success);
+  line-height: 1.2;
+  text-align: end;
+
+  @include bp.respond('tablet') {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 2.4rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+.contact-form__status--failed {
+  color: var(--color-error);
 }
 
 .contact-form__checkbox:focus-visible,

@@ -1,6 +1,12 @@
 @let controls = form.controls;
 @let errors = texts().errors;
-<form class="contact-form" aria-labelledby="contact-form-title" [formGroup]="form">
+<form
+  class="contact-form"
+  aria-labelledby="contact-form-title"
+  [formGroup]="form"
+  (focusin)="clearResult()"
+  (ngSubmit)="send()"
+>
   <h3 id="contact-form-title" class="contact-form__title">{{ texts().title }}</h3>
   <div class="contact-form__row">
     <app-contact-field
@@ -54,8 +60,26 @@
         <span id="contact-privacy-error" class="contact-form__error">{{ errors.privacy }}</span>
       }
     </div>
-    <button type="submit" class="button-secondary contact-form__send" [disabled]="form.invalid">
+    <button
+      type="submit"
+      class="button-secondary contact-form__send"
+      [disabled]="form.invalid"
+      [attr.aria-disabled]="status() === 'sending'"
+    >
       {{ texts().send }}
     </button>
   </div>
 </form>
+<p
+  #statusMessage
+  class="contact-form__status"
+  role="status"
+  tabindex="-1"
+  [class.contact-form__status--failed]="status() === 'failed'"
+>
+  @if (status() === 'sent') {
+    {{ texts().sent }}
+  } @else if (status() === 'failed') {
+    {{ texts().failed }}
+  }
+</p>

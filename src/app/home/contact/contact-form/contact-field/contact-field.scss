@@ -92,6 +92,16 @@
   }
 }
 
+/**
+ * In the message field the text starts at the top instead of the middle, so
+ * the label sits lower to be on the same line as the typed text.
+ */
+.contact-field__input--multiline ~ .contact-field__label {
+  @include bp.respond('tablet') {
+    inset-block-start: calc(var(--field-label-space) + 30px - 0.0625rem);
+  }
+}
+
 .contact-field__label--error {
   color: var(--color-error);
 }

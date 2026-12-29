@@ -41,6 +41,8 @@ export interface ContactFormTexts {
   privacy: PrivacyConsentTexts;
   errors: ContactFormErrors;
   send: string;
+  sent: string;
+  failed: string;
 }
 
 /**

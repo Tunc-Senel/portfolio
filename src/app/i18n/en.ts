@@ -27,6 +27,8 @@ export const EN: Translations = {
         privacy: 'Please accept the privacy policy.',
       },
       send: 'Send',
+      sent: 'Thank you! Your message has been sent.',
+      failed: 'Something went wrong. Please try again later.',
     },
   },
   footer: {

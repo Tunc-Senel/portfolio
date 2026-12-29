@@ -21,7 +21,7 @@ export const DE: Translations = {
       privacy: {
         before: 'Ich habe die',
         link: 'Datenschutzerklärung',
-        after: 'gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
+        after: 'gelesen und stimme der Verarbeitung meiner Daten zu.',
       },
       errors: {
         name: 'Dein Name fehlt',
@@ -31,6 +31,8 @@ export const DE: Translations = {
         privacy: 'Bitte bestätige den Datenschutz.',
       },
       send: 'Senden',
+      sent: 'Danke! Deine Nachricht wurde gesendet.',
+      failed: 'Das hat nicht geklappt. Bitte versuche es später noch einmal.',
     },
   },
   footer: {
