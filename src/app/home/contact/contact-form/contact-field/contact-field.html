@@ -1,0 +1,35 @@
+@if (type() === 'multiline') {
+  <textarea
+    class="contact-field__input contact-field__input--multiline"
+    placeholder=" "
+    aria-required="true"
+    [attr.autocomplete]="autocomplete()"
+    [id]="fieldId()"
+    [formControl]="control()"
+    [attr.aria-invalid]="error() !== null"
+    [attr.aria-describedby]="error() !== null ? fieldId() + '-error' : null"
+    (focus)="control().markAsUntouched()"
+  ></textarea>
+} @else {
+  <input
+    class="contact-field__input"
+    placeholder=" "
+    aria-required="true"
+    [attr.autocomplete]="autocomplete()"
+    [type]="type()"
+    [id]="fieldId()"
+    [formControl]="control()"
+    [attr.aria-invalid]="error() !== null"
+    [attr.aria-describedby]="error() !== null ? fieldId() + '-error' : null"
+    (focus)="control().markAsUntouched()"
+  />
+}
+<label class="contact-field__label" [for]="fieldId()">{{ label() }}</label>
+@if (error() !== null) {
+  <span class="contact-field__label contact-field__label--error" [id]="fieldId() + '-error'">{{
+    error()
+  }}</span>
+}
+@if (isValid()) {
+  <img class="contact-field__check" src="ui-icons/check-valid.png" alt="" />
+}

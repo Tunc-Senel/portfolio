@@ -1,0 +1,61 @@
+@let controls = form.controls;
+@let errors = texts().errors;
+<form class="contact-form" aria-labelledby="contact-form-title" [formGroup]="form">
+  <h3 id="contact-form-title" class="contact-form__title">{{ texts().title }}</h3>
+  <div class="contact-form__row">
+    <app-contact-field
+      class="contact-form__field"
+      fieldId="contact-name"
+      autocomplete="name"
+      [control]="controls.name"
+      [label]="texts().name"
+      [error]="hasError(controls.name) ? errors.name : null"
+      [isValid]="isValid(controls.name)"
+    />
+    <app-contact-field
+      class="contact-form__field"
+      fieldId="contact-email"
+      type="email"
+      autocomplete="email"
+      [control]="controls.email"
+      [label]="texts().email"
+      [error]="hasError(controls.email) ? getEmailError() : null"
+      [isValid]="isValid(controls.email)"
+    />
+  </div>
+  <app-contact-field
+    fieldId="contact-message"
+    type="multiline"
+    [control]="controls.message"
+    [label]="texts().message"
+    [error]="hasError(controls.message) ? errors.message : null"
+    [isValid]="isValid(controls.message)"
+  />
+  <div class="contact-form__footer">
+    <div class="contact-form__privacy">
+      <input
+        id="contact-privacy"
+        class="contact-form__checkbox"
+        type="checkbox"
+        aria-required="true"
+        formControlName="privacy"
+        [attr.aria-invalid]="hasError(controls.privacy)"
+        [attr.aria-describedby]="hasError(controls.privacy) ? 'contact-privacy-error' : null"
+        (focus)="controls.privacy.markAsUntouched()"
+      />
+      <label class="contact-form__privacy-text" for="contact-privacy">
+        {{ texts().privacy.before }}
+        <a class="contact-form__link" routerLink="/privacy-policy" target="_blank">{{
+          texts().privacy.link
+        }}</a>
+        {{ texts().privacy.after }}
+      </label>
+      @if (hasError(controls.privacy)) {
+        <span id="contact-privacy-error" class="contact-form__error">{{ errors.privacy }}</span>
+      }
+    </div>
+    <button type="submit" class="button-secondary contact-form__send" [disabled]="form.invalid">
+      {{ texts().send }}
+    </button>
+  </div>
+</form>

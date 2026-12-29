@@ -9,6 +9,25 @@ export const EN: Translations = {
     ],
     emailLabel: 'Email',
     scrollUp: 'Back to top',
+    form: {
+      title: 'Let us work together!',
+      name: 'Your name',
+      email: 'Your email',
+      message: 'Your message',
+      privacy: {
+        before: 'I’ve read the',
+        link: 'privacy policy',
+        after: 'and agree to the processing of my data as outlined.',
+      },
+      errors: {
+        name: 'Your name is required',
+        email: 'Your email is required',
+        emailInvalid: 'Your email is invalid',
+        message: 'Your message is required',
+        privacy: 'Please accept the privacy policy.',
+      },
+      send: 'Send',
+    },
   },
   footer: {
     label: 'Legal',

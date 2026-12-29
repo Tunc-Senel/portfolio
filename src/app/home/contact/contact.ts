@@ -4,9 +4,10 @@ import { RouterLink } from '@angular/router';
 import { EMAIL_ADDRESS } from '../../constants/link-constants';
 import { ContactTexts } from '../../models/translations';
 import { LanguageService } from '../../services/language.service';
+import { ContactForm } from './contact-form/contact-form';
 
 @Component({
-  imports: [RouterLink],
+  imports: [ContactForm, RouterLink],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',

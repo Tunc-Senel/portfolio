@@ -106,6 +106,16 @@
   overflow-wrap: anywhere;
 }
 
+.contact__form {
+  width: 100%;
+  max-width: 56.9375rem;
+  margin-block-start: 4rem;
+
+  @include bp.respond('tablet') {
+    margin-block-start: 1.75rem;
+  }
+}
+
 /**
  * Last in the HTML, so the tab order ends with the way back up. Only large
  * screens show it at the height of the title.

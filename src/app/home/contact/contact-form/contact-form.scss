@@ -1,0 +1,177 @@
+@use '../../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+
+  @include bp.respond('tablet') {
+    gap: 0;
+  }
+}
+
+/**
+ * Only visible on small screens, as in home-mobile.jpg. On large ones it still
+ * names the form for screen readers.
+ */
+.contact-form__title {
+  display: none;
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-align: center;
+
+  @include bp.respond('tablet') {
+    display: block;
+    margin-block-end: 0.75rem;
+  }
+}
+
+.contact-form__row {
+  display: flex;
+  gap: 1.375rem;
+
+  @include bp.respond('tablet') {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.contact-form__field {
+  flex: 1;
+  min-width: 0;
+
+  @include bp.respond('tablet') {
+    flex: none;
+  }
+}
+
+.contact-form__footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.375rem;
+
+  @include bp.respond('tablet') {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+  }
+}
+
+/**
+ * The padding keeps the space for the error free at all times, so nothing
+ * moves when it appears.
+ */
+.contact-form__privacy {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding-block-end: 1.5rem;
+}
+
+.contact-form__privacy-text {
+  padding-block-start: 0.1875rem;
+  line-height: 1.2;
+}
+
+.contact-form__link {
+  border-radius: 4px;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-hover);
+}
+
+.contact-form__error {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 1.875rem;
+  color: var(--color-error);
+  line-height: 1.2;
+}
+
+/**
+ * The browser look is replaced by two images on top of each other: the normal
+ * one, and one for hover or the checked state that fades in above it. The
+ * normal one stays visible below, so the outline never gets paler in between.
+ */
+.contact-form__checkbox {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.contact-form__checkbox::before,
+.contact-form__checkbox::after {
+  position: absolute;
+  background-size: 100% 100%;
+  content: '';
+}
+
+.contact-form__checkbox::before {
+  inset: 0;
+  background-image: url('/ui-icons/checkbox.png');
+}
+
+/**
+ * In both images the shape sits 1px further to the bottom right than in the
+ * normal one. The offset puts them exactly on top of each other.
+ */
+.contact-form__checkbox::after {
+  inset: -1px 1px 1px -1px;
+  background-image: url('/ui-icons/checkbox-hover.png');
+  opacity: 0;
+  transition: opacity var(--transition-hover);
+}
+
+.contact-form__checkbox[aria-invalid='true']::before {
+  background-image: url('/ui-icons/checkbox-error.png');
+}
+
+.contact-form__checkbox:checked::after {
+  background-image: url('/ui-icons/checkbox-checked.png');
+  opacity: 1;
+}
+
+.contact-form__send {
+  flex-shrink: 0;
+  margin-block-start: 1.75rem;
+
+  @include bp.respond('tablet') {
+    align-self: flex-end;
+    margin-block-start: 0;
+  }
+}
+
+.contact-form__checkbox:focus-visible,
+.contact-form__link:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .contact-form__link:hover {
+    color: var(--color-light);
+  }
+
+  .contact-form__checkbox:not(:checked, [aria-invalid='true']):hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__link,
+  .contact-form__checkbox::after {
+    transition: none;
+  }
+}

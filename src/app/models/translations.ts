@@ -30,6 +30,34 @@ export interface ContactTexts {
   paragraphs: readonly string[];
   emailLabel: string;
   scrollUp: string;
+  form: ContactFormTexts;
+}
+
+export interface ContactFormTexts {
+  title: string;
+  name: string;
+  email: string;
+  message: string;
+  privacy: PrivacyConsentTexts;
+  errors: ContactFormErrors;
+  send: string;
+}
+
+/**
+ * One sentence in three parts, because the middle one is a link.
+ */
+export interface PrivacyConsentTexts {
+  before: string;
+  link: string;
+  after: string;
+}
+
+export interface ContactFormErrors {
+  name: string;
+  email: string;
+  emailInvalid: string;
+  message: string;
+  privacy: string;
 }
 
 export interface FooterTexts {

@@ -1,0 +1,138 @@
+@use '../../../../../styles/scss/abstract/breakpoints' as bp;
+
+/**
+ * The padding at the top is the place for the label or the error. It has a
+ * fixed size, so nothing moves when one replaces the other.
+ */
+:host {
+  --field-label-space: 1.25rem;
+
+  position: relative;
+  display: block;
+  padding-block-start: var(--field-label-space);
+
+  @include bp.respond('tablet') {
+    --field-label-space: 1.5rem;
+  }
+}
+
+.contact-field__input {
+  display: block;
+  width: 100%;
+  height: 60px;
+  padding-inline: 1.6875rem 3.25rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 30px;
+  background-color: transparent;
+  color: var(--color-light);
+  font-size: var(--font-size-m);
+  line-height: 1.2;
+
+  @include bp.respond('tablet') {
+    padding-inline-end: 1.6875rem;
+    font-size: var(--font-size-s);
+  }
+}
+
+.contact-field__input--multiline {
+  height: 146px;
+  padding-block: 1.5rem 1rem;
+  resize: none;
+  scrollbar-color: var(--color-accent) transparent;
+  scrollbar-width: thin;
+
+  @include bp.respond('tablet') {
+    height: 200px;
+    padding-block-start: 1.75rem;
+  }
+}
+
+/**
+ * The fill from Figma marks the focused field. The transparent outline still
+ * shows in the high contrast mode of Windows, which removes backgrounds.
+ */
+.contact-field__input:focus {
+  background-color: var(--color-accent-soft);
+  outline: 2px solid transparent;
+}
+
+.contact-field__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+
+  @include bp.respond('tablet') {
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+}
+
+/**
+ * Chrome and Safari give autofilled fields their own colors that cannot be
+ * overridden. The endless transition keeps the background from ever changing.
+ */
+.contact-field__input:-webkit-autofill {
+  caret-color: var(--color-light);
+  transition: background-color 0s 600000s;
+  -webkit-text-fill-color: var(--color-light);
+}
+
+/**
+ * Above the field on large screens, inside the empty field on small ones, as
+ * in home-mobile.jpg. There it lets clicks through to the field.
+ */
+.contact-field__label {
+  position: absolute;
+  inset-block-start: calc(var(--field-label-space) - 1.25rem);
+  inset-inline-start: 1.75rem;
+  color: var(--color-accent);
+  line-height: 1.125rem;
+  pointer-events: none;
+  white-space: nowrap;
+
+  @include bp.respond('tablet') {
+    inset-block-start: calc(var(--field-label-space) + 30px - 0.5625rem);
+  }
+}
+
+.contact-field__label--error {
+  color: var(--color-error);
+}
+
+/**
+ * The error stands in the place of the label. The label stays available for
+ * screen readers.
+ */
+.contact-field__input[aria-invalid='true'] + .contact-field__label {
+  clip-path: inset(50%);
+}
+
+/**
+ * On small screens the label gives way as soon as the user enters the field,
+ * like a placeholder, but stays available for screen readers. The blank
+ * placeholder in the HTML makes an empty field detectable.
+ */
+.contact-field__input:is(:focus, :autofill, :not(:placeholder-shown)) + .contact-field__label {
+  @include bp.respond('tablet') {
+    clip-path: inset(50%);
+  }
+}
+
+/**
+ * Inside the field an error would cover the text the user has to correct, so
+ * only then it moves above it.
+ */
+.contact-field__input:not(:placeholder-shown) ~ .contact-field__label--error {
+  @include bp.respond('tablet') {
+    inset-block-start: calc(var(--field-label-space) - 1.25rem);
+  }
+}
+
+.contact-field__check {
+  position: absolute;
+  inset-block-start: calc(var(--field-label-space) + 24px);
+  inset-inline-end: 1.125rem;
+  width: 18px;
+  pointer-events: none;
+
+  @include bp.respond('tablet') {
+    display: none;
+  }
+}

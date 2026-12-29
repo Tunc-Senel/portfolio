@@ -13,6 +13,25 @@ export const DE: Translations = {
     ],
     emailLabel: 'E-Mail',
     scrollUp: 'Zum Seitenanfang',
+    form: {
+      title: 'Lass uns zusammenarbeiten!',
+      name: 'Dein Name',
+      email: 'Deine E-Mail',
+      message: 'Deine Nachricht',
+      privacy: {
+        before: 'Ich habe die',
+        link: 'Datenschutzerklärung',
+        after: 'gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
+      },
+      errors: {
+        name: 'Dein Name fehlt',
+        email: 'Deine E-Mail fehlt',
+        emailInvalid: 'Deine E-Mail ist ungültig',
+        message: 'Deine Nachricht fehlt',
+        privacy: 'Bitte bestätige den Datenschutz.',
+      },
+      send: 'Senden',
+    },
   },
   footer: {
     label: 'Rechtliches',
