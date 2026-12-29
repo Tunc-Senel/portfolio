@@ -5,6 +5,15 @@ import { Translations } from '../models/translations';
  * on a small screen.
  */
 export const DE: Translations = {
+  contact: {
+    title: 'Kontakt',
+    paragraphs: [
+      '[PLATZHALTER: Welche Rolle suchst du und welchen Mehrwert bringst du in Projekte ein?]',
+      '[PLATZHALTER: Einladung zur Kontaktaufnahme, z. B. bei Jobangeboten]',
+    ],
+    emailLabel: 'E-Mail',
+    scrollUp: 'Zum Seitenanfang',
+  },
   footer: {
     label: 'Rechtliches',
     legalNotice: 'Impressum',

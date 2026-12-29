@@ -1,6 +1,15 @@
 import { Translations } from '../models/translations';
 
 export const EN: Translations = {
+  contact: {
+    title: 'Contact me',
+    paragraphs: [
+      '[PLATZHALTER: What role are you interested in and how do you add value to projects?]',
+      '[PLATZHALTER: Invitation to get in touch, e.g. with job offers]',
+    ],
+    emailLabel: 'Email',
+    scrollUp: 'Back to top',
+  },
   footer: {
     label: 'Legal',
     legalNotice: 'Legal notice',

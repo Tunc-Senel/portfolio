@@ -1,0 +1,33 @@
+<section class="content" aria-labelledby="contact-title">
+  <div class="contact">
+    <h2 id="contact-title" class="contact__title">{{ texts().title }}</h2>
+    <div class="contact__intro">
+      <div class="contact__info">
+        @for (paragraph of texts().paragraphs; track $index) {
+          <p class="contact__text">{{ paragraph }}</p>
+        }
+      </div>
+      <div class="contact__details">
+        <a class="contact__email" href="mailto:{{ email }}">
+          <span class="contact__email-icons">
+            <img class="contact__email-icon" src="ui-icons/mail-light.png" alt="" />
+            <img
+              class="contact__email-icon contact__email-icon--accent"
+              src="ui-icons/mail-accent.png"
+              alt=""
+            />
+          </span>
+          <span class="contact__email-text">{{ texts().emailLabel }}: {{ email }}</span>
+        </a>
+      </div>
+    </div>
+    <a
+      class="arrow-button contact__arrow"
+      routerLink="/"
+      scroll="manual"
+      [attr.aria-label]="texts().scrollUp"
+    >
+      <img class="arrow-button__icon" src="ui-icons/arrow-up.png" alt="" />
+    </a>
+  </div>
+</section>

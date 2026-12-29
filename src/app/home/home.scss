@@ -97,8 +97,20 @@
   }
 }
 
+/**
+ * The gap to the references is smaller than the sticky header. The scroll
+ * margin stops a jump to the section earlier, so the title stays visible.
+ */
+.home__section--contact {
+  padding-block-start: min(var(--space-section), 5.5rem);
+
+  @include bp.respond-above('tablet') {
+    scroll-margin-block-start: 2rem;
+  }
+}
+
 .home__section:last-child {
-  padding-block-end: var(--space-section);
+  padding-block-end: clamp(6.5rem, 4.7371rem + 7.2381vw, 11.25rem);
 }
 
 /**

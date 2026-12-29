@@ -1,0 +1,171 @@
+@use '../../../styles/scss/abstract/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+/**
+ * Reference for the arrow, which sits next to the title on large screens.
+ */
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact__title {
+  line-height: 1;
+  text-align: center;
+}
+
+/**
+ * On small screens the email comes first, as in home-mobile.jpg.
+ */
+.contact__intro {
+  display: flex;
+  gap: 1.375rem;
+  width: 100%;
+  max-width: 56.9375rem;
+  margin-block-start: 5rem;
+
+  @include bp.respond('tablet') {
+    flex-direction: column-reverse;
+    gap: 1.875rem;
+    margin-block-start: 2.5rem;
+  }
+}
+
+.contact__info,
+.contact__details {
+  flex: 1;
+  min-width: 0;
+
+  @include bp.respond('tablet') {
+    flex: none;
+  }
+}
+
+.contact__text {
+  max-width: 26.8125rem;
+  font-size: var(--font-size-m);
+  line-height: 1.2;
+  text-align: justify;
+
+  @include bp.respond('tablet') {
+    max-width: none;
+    font-size: var(--font-size-s);
+    text-align: start;
+  }
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.375rem;
+  max-width: 100%;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    color var(--transition-hover),
+    opacity var(--transition-hover);
+
+  @include bp.respond('tablet') {
+    gap: 0.875rem;
+    font-size: var(--font-size-m);
+  }
+}
+
+.contact__email-icons {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.contact__email-icon {
+  width: 23px;
+  transition: opacity var(--transition-hover);
+}
+
+/**
+ * Takes the place of the light icon on hover. The light one fades out at the
+ * same time, because it would show through the transparent flap.
+ */
+.contact__email-icon--accent {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/**
+ * A long address breaks instead of leaving the screen.
+ */
+.contact__email-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/**
+ * Last in the HTML, so the tab order ends with the way back up. Only large
+ * screens show it at the height of the title.
+ */
+.contact__arrow {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0;
+
+  @include bp.respond('tablet') {
+    position: static;
+    margin-block-start: 4.8125rem;
+  }
+}
+
+.contact__email:focus-visible {
+  outline: 2px solid var(--color-light);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .contact__email:hover {
+    color: var(--color-accent);
+    opacity: 0.7;
+  }
+
+  .contact__email:hover .contact__email-icon {
+    opacity: 0;
+  }
+
+  .contact__email:hover .contact__email-icon--accent {
+    opacity: 1;
+  }
+}
+
+/**
+ * Comes after the hover styles and applies at once, because a click is
+ * shorter than the transition. Also works for a tap on a touch screen.
+ */
+.contact__email:active {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.contact__email:active .contact__email-icon {
+  opacity: 0;
+}
+
+.contact__email:active .contact__email-icon--accent {
+  opacity: 1;
+}
+
+.contact__email:active,
+.contact__email:active .contact__email-icon {
+  transition-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__email,
+  .contact__email-icon {
+    transition: none;
+  }
+}

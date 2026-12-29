@@ -6,6 +6,7 @@ import { ReferenceKey } from './reference';
  * so a missing text stops the build instead of showing up as a gap.
  */
 export interface Translations {
+  contact: ContactTexts;
   footer: FooterTexts;
   hero: HeroTexts;
   languageSwitch: LanguageSwitchTexts;
@@ -19,6 +20,16 @@ export interface Translations {
   skills: SkillsTexts;
   social: SocialTexts;
   whyMe: WhyMeTexts;
+}
+
+/**
+ * scrollUp is read out by screen readers, because the link only shows an arrow.
+ */
+export interface ContactTexts {
+  title: string;
+  paragraphs: readonly string[];
+  emailLabel: string;
+  scrollUp: string;
 }
 
 export interface FooterTexts {

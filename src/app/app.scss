@@ -1,8 +1,11 @@
 /**
  * Fills at least the screen, so short pages leave no gap at the bottom.
+ * The scroll service sets --scroll-overshoot while the page swings above its
+ * start. Without the variable the translate is invalid, so nothing moves.
  */
 :host {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  translate: 0 var(--scroll-overshoot);
 }
