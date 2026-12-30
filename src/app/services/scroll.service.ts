@@ -53,11 +53,14 @@ export class ScrollService {
 
   /**
    * The router does the same for its own jumps, so the tab key goes on at the
-   * target. Without an anchor the whole page is the target.
+   * target. Without an anchor the whole page is the target. Firefox would go on
+   * at the last clicked text inside the target instead, so the selection is
+   * cleared first.
    */
   private focusTarget(anchor: string | null): void {
     const target: HTMLElement | null =
       this.findSection(anchor) ?? this.document.querySelector<HTMLElement>('main');
+    this.document.getSelection()?.removeAllRanges();
     target?.focus({ preventScroll: true });
   }
 
