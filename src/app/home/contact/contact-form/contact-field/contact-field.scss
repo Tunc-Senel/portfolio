@@ -2,7 +2,8 @@
 
 /**
  * The padding at the top is the place for the label or the error. It has a
- * fixed size, so nothing moves when one replaces the other.
+ * fixed size, so nothing moves when one replaces the other. On small screens it
+ * is larger, so an error above the field keeps its distance to the field before.
  */
 :host {
   --field-label-space: 1.25rem;
@@ -12,7 +13,7 @@
   padding-block-start: var(--field-label-space);
 
   @include bp.respond('tablet') {
-    --field-label-space: 1.5rem;
+    --field-label-space: 2rem;
   }
 }
 
