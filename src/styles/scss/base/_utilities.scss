@@ -1,3 +1,5 @@
+@use '../abstract/breakpoints' as bp;
+
 *,
 *::before,
 *::after {
@@ -12,6 +14,17 @@
 @media (prefers-reduced-motion: no-preference) {
   html:has(app-home) {
     scroll-behavior: smooth;
+  }
+}
+
+/**
+ * Keeps the space of the sticky menu bar free when the browser scrolls to a
+ * focused element, so the bar never covers it. Links to a section are not
+ * affected, because the router calculates their position itself.
+ */
+html {
+  @include bp.respond-above('tablet') {
+    scroll-padding-block-start: calc(var(--header-height) + 1rem);
   }
 }
 

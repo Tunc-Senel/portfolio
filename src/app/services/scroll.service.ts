@@ -47,7 +47,18 @@ export class ScrollService {
     this.stop();
     if (event.scrollBehavior === 'manual') {
       this.scrollTo(this.getTarget(event.anchor));
+      this.focusTarget(event.anchor);
     }
+  }
+
+  /**
+   * The router does the same for its own jumps, so the tab key goes on at the
+   * target. Without an anchor the whole page is the target.
+   */
+  private focusTarget(anchor: string | null): void {
+    const target: HTMLElement | null =
+      this.findSection(anchor) ?? this.document.querySelector<HTMLElement>('main');
+    target?.focus({ preventScroll: true });
   }
 
   private scrollTo(target: number): void {

@@ -1,4 +1,12 @@
-import { Component, inject, signal, WritableSignal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  Signal,
+  signal,
+  viewChild,
+  WritableSignal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { NAVIGATION_LINKS } from '../../constants/navigation-constants';
@@ -11,7 +19,7 @@ import { LanguageSwitch } from '../../shared/language-switch/language-switch';
  * screens. The escape key closes the overlay like the X does.
  */
 @Component({
-  host: { '(document:keydown.escape)': 'close()' },
+  host: { '(document:keydown.escape)': 'closeWithEscape()' },
   imports: [LanguageSwitch, RouterLink],
   selector: 'app-mobile-menu',
   styleUrl: './mobile-menu.scss',
@@ -21,6 +29,9 @@ export class MobileMenu {
   protected readonly languageService: LanguageService = inject(LanguageService);
 
   protected readonly links: readonly NavigationLink[] = NAVIGATION_LINKS;
+
+  private readonly toggleButton: Signal<ElementRef<HTMLButtonElement>> =
+    viewChild.required<ElementRef<HTMLButtonElement>>('toggleButton');
 
   protected readonly isOpen: WritableSignal<boolean> = signal<boolean>(false);
 
@@ -34,5 +45,16 @@ export class MobileMenu {
    */
   protected close(): void {
     this.isOpen.set(false);
+  }
+
+  /**
+   * The focused link disappears with the overlay. Without a new place for the
+   * focus, the tab key would go on somewhere else on the page.
+   */
+  protected closeWithEscape(): void {
+    if (this.isOpen()) {
+      this.close();
+      this.toggleButton().nativeElement.focus();
+    }
   }
 }

@@ -5,8 +5,6 @@
 }
 
 /**
- * On large screens the bar sits below the hero, on small ones above it as
- * in home-mobile.jpg. The order moves it up without a second header.
  * The measures of the hero live here, because the mobile menu and the section
  * below the hero need them too:
  * - Desktop: the photo takes the same share of the height as in home.jpg (662
@@ -53,6 +51,15 @@
 }
 
 /**
+ * Page and sections only get the focus after a jump, so the tab key goes on
+ * from there. They are not interactive, so they show no outline.
+ */
+.home:focus,
+.home__section:focus {
+  outline: none;
+}
+
+/**
  * Places the open mobile menu exactly on the shape behind the photo, with the
  * same image, because oval-menu.png has a slightly different outline. On very
  * low screens the shape is too small for the links, so the menu is larger
@@ -70,8 +77,6 @@
         (var(--menu-overlay-shape-height) + var(--menu-overlay-height)) / 2
     );
     --menu-overlay-gap: min(var(--space-menu-gap), (var(--menu-overlay-height) * 0.86 - 11rem) / 4);
-
-    order: -1;
   }
 }
 
