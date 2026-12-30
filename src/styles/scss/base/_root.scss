@@ -2,6 +2,8 @@
 
 /**
  * Colors, fonts and font weights are taken from Figma.
+ * --color-error-text is a lighter --color-error, because small text needs a
+ * contrast of 4.5:1 on the dark background.
  * Sizes and spacing are estimated from the design images. Fluid values grow
  * linearly from a 320px to a 1440px wide viewport and stay fixed outside.
  * --space-section already ends at 768px: from there on it is larger than the
@@ -21,6 +23,7 @@
   --color-light: #f8f5ec;
   --color-inactive: rgba(38, 46, 52, 0.12);
   --color-error: #e44c36;
+  --color-error-text: #f07f6e;
   --color-success: #97e163;
   --color-accent-soft: rgba(137, 188, 217, 0.12);
   --color-accent-faint: rgba(137, 188, 217, 0.07);

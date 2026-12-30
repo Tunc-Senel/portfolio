@@ -81,18 +81,22 @@
   line-height: 1.2;
 }
 
+/**
+ * The underline is transparent, so it can fade in on hover. Touch devices have
+ * no hover and always show it.
+ */
 .contact-form__link {
   border-radius: 4px;
   color: var(--color-accent);
-  text-decoration: none;
-  transition: color var(--transition-hover);
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--transition-hover);
 }
 
 .contact-form__error {
   position: absolute;
   inset-block-end: 0;
   inset-inline-start: 1.875rem;
-  color: var(--color-error);
+  color: var(--color-error-text);
   line-height: 1.2;
 }
 
@@ -182,7 +186,7 @@
 }
 
 .contact-form__status--failed {
-  color: var(--color-error);
+  color: var(--color-error-text);
 }
 
 .contact-form__checkbox:focus-visible,
@@ -193,11 +197,17 @@
 
 @media (hover: hover) {
   .contact-form__link:hover {
-    color: var(--color-light);
+    text-decoration-color: currentColor;
   }
 
   .contact-form__checkbox:not(:checked, [aria-invalid='true']):hover::after {
     opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .contact-form__link {
+    text-decoration-color: currentColor;
   }
 }
 

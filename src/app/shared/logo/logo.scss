@@ -37,7 +37,6 @@
 }
 
 .logo__name {
-  color: var(--color-light);
   font-family: var(--font-display);
   font-size: var(--font-size-s);
 }
@@ -53,6 +52,10 @@
  */
 .logo--light {
   cursor: default;
+}
+
+.logo--light .logo__name {
+  color: var(--color-light);
 }
 
 .logo--light .logo__role {
